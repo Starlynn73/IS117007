@@ -95,7 +95,54 @@ This revision does not complete the final-store Plan, A/B Build, SQLite checkout
 
 ## Plan
 
-Not started for the final-store scope. Reuse earlier Brand Studio decisions without treating them as a completed final-store plan.
+**PLAN-001 — November 16, 2026.** [Plan issue #9](https://github.com/Starlynn73/IS117007/issues/9). Scope: compare two approaches, define five stories and checks, and plan simulated checkout with working SQLite persistence.
+
+### Two concise approaches
+
+|                          | A — Outfit first (chosen lead)                                                                | B — Tee first (comparison)                                                                             |
+| ------------------------ | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Entry                    | Start with a complete look for meeting friends and a short outfit recipe; then offer the tee. | Start with the tee, price and size controls; show the same outfit help alongside or immediately after. |
+| Visitor benefit to check | Helps a student picture a look and adapt pieces they already own before choosing the tee.     | Gives a student who already wants a tee a direct selection path, with inspiration still available.     |
+| Risk                     | Six looks could add choice overload or push product controls too far down the page.           | Visitors may miss the styling help and see only another basic tee.                                     |
+
+**Learner's reason, paraphrased:** Browsing many clothing options can be overwhelming. People may already own pieces for an outfit but need ideas for combining them. Pinterest-like outfit inspiration centered on the tee can show a look they want to recreate. The learner expects that knowing how to style it may encourage buying. This is a prediction, not observed demand or a conversion result.
+
+Both versions keep the same white tee, fictional $28 demo price, copy, six looks, brand assets, two persuasion elements, bag, checkout and database. Change the order and emphasis, not the offer. Planned comparison task: find a look for meeting friends, identify one piece to reuse, then select size M and complete one synthetic order. Observe whether styling is found, the look can be explained and the checkout can be completed; do not infer conversion from preference alone.
+
+### Carry forward the existing brand
+
+- **Promise:** “Your go-to white tee for putting together a confident look, wherever your plans take you.”
+- **Character and voice:** Everyperson; friendly, relaxed and encouraging.
+- **Look:** Existing original arrow wordmark, warm paper, dark green ink, lime action, italic display type, photographic outfit concepts and shared live style guide. Keep keyboard focus and readable narrow layouts. AI-generated styling images remain labeled inspiration; other clothing is not sold here.
+- **Reciprocity:** Free outfit recipes and owned-piece substitutions, without signup or purchase.
+- **Consistency:** Optional save-look action opens the matching checklist. It can be removed, stays separate from the bag and does not force a purchase. Do not treat required size selection as consistency.
+
+Reuse [SPEC](../SPEC.md), [shared styles](../public/styles.css), [logo](../public/assets/on-the-go-wordmark.svg), [style guide](../public/styleguide.html) and [existing outfit behavior](../public/outfits.js). Keep BRAND-001's original scope separate from the final-store additions below.
+
+### Five stories, essential features and observable checks
+
+These checks are planned acceptance conditions, not passing test results.
+
+| ID / user story                                                                                                            | Essential feature                                                                                                                                                             | Observable check                                                                                                                                                                                                                                                                                                                                               |
+| -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P1 — As a college student meeting friends, I want a complete outfit idea so I can adapt it using pieces I own.             | Outfit photo, short recipe, owned-piece substitution and clearly labeled link to the tee in both versions.                                                                    | In each version, a visitor can find one look and point to a reusable piece and substitution. Open a recipe by keyboard at desktop and phone width; its text remains readable and the tee link reaches selection. Record the actual visitor explanation separately.                                                                                             |
+| P2 — As a student planning a look, I want to save or remove its checklist without being committed to a purchase.           | Existing independent save/remove controls and explicit page-visit duration.                                                                                                   | With one size-M tee already in the bag, save then remove a look: the matching checklist opens/closes and the bag stays at one. Reload: the saved-look checklist resets as labeled. No signup is required.                                                                                                                                                      |
+| P3 — As a shopper, I want to choose size and quantity and see the total before checkout.                                   | Labeled S/M/L/XL selection, editable quantity, remove action, itemized demo summary.                                                                                          | Add with no size: helpful message, bag unchanged. Size M and quantity 2: two tees, $56 item subtotal. Reduce to 1: $28; remove: empty bag and checkout unavailable. Reject invalid size, zero/negative/fractional quantity and altered price at the backend; totals come from stored product data.                                                             |
+| P4 — As a demo shopper, I want a short checkout with helpful validation and a clear confirmation.                          | “Simulation — no real order or payment” label; synthetic name and email; demo policy notice; review and place-demo-order action. No card fields, account or marketing signup. | Blank name or invalid email shows an associated error and creates no order. “Demo Student” / “student@example.test” with a valid bag creates one order and shows its reference, size, quantity and total. Disable repeat submission while saving; a failed save shows an error rather than a success confirmation. Keyboard focus reaches errors/confirmation. |
+| P5 — As the demonstrator, I want to reopen a saved synthetic order after restarting so I can show real SQLite persistence. | Backend reads product data and saves orders/order items transactionally in SQLite; order reference lookup and inspection command.                                             | Save one synthetic order, inspect its database record, reload, stop/restart the server and retrieve the same reference with matching items/total. An invalid checkout leaves no order rows; a missing reference returns a useful not-found message. Record the actual command/reference/result during Build. Browser storage alone does not pass.              |
+
+### Working SQLite backend and hosting plan
+
+The existing Node server will use SQLite to read product information and save synthetic orders. Checkout will validate inputs, calculate totals from stored product prices and display an order reference after a successful save. We will confirm persistence by retrieving the same order after restarting the server.
+
+The backend will run locally; GitHub Pages will host the static prototype with its limits labeled. Browser storage will not count as SQLite persistence. Keep README's startup path and document the database location and saved-order check during Build.
+
+Use only synthetic checkout details, with no real payment or card collection. Keep the fictional $28 demo price and label delivery/tax as not modeled. Include clearly fictional help/contact and policy information.
+
+### Update and open question
+
+- **Change:** Added the outfit-first/tee-first comparison, learner-selected lead, five stories with observable checks, carried-forward identity/persuasion and a concrete SQLite/demo-checkout plan. AI drafted the features and checks; the learner supplied the approach choice and its audience reasoning.
+- **Open question:** Does a small outfit-first entry reduce overload while keeping tee selection easy to find? This remains untested.
 
 ## Build
 
