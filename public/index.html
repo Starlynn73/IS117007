@@ -9,8 +9,8 @@
     />
     <title>On the Go - Your plans. Your way.</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="styles.css?v=build-ab" />
-    <script src="shop.js?v=storefront-ab" defer></script>
+    <link rel="stylesheet" href="styles.css?v=checkout-v2" />
+    <script src="shop.js?v=checkout-v2" defer></script>
     <script src="outfits.js?v=style-002" defer></script>
   </head>
   <body>
@@ -44,7 +44,7 @@
       <nav class="wrap build-nav" aria-label="Storefront versions">
         <a href="index.html" aria-current="page">A: Outfit first</a>
         <a href="version-b.html">B: Tee first</a>
-        <a href="build-ab.html">Build A/B</a>
+        <a href="#saved-orders">Order history</a>
       </nav>
       <section class="campaign-hero wrap" aria-labelledby="hero-title">
         <div class="campaign-copy">
@@ -551,6 +551,25 @@
                 Choose a size before adding the shirt to your demo bag.
               </p>
             </fieldset>
+            <div class="product-quantity">
+              <label for="product-quantity">Quantity</label>
+              <input
+                id="product-quantity"
+                type="number"
+                min="1"
+                max="99"
+                step="1"
+                value="1"
+                required
+                aria-describedby="quantity-error"
+              />
+              <p
+                id="quantity-error"
+                class="field-error"
+                role="alert"
+                hidden
+              ></p>
+            </div>
             <button class="button button-primary add-button" type="submit">
               Add to demo bag <span aria-hidden="true">?</span>
             </button>
@@ -605,12 +624,13 @@
           <form id="checkout" class="product-form" novalidate>
             <h3>Demo checkout</h3>
             <p class="field-help">
-              Use a fictional name and an example.test email. No payment is
+              Example: Demo Student and student@example.test. No payment is
               collected.
             </p>
             <label for="demo-name">Demo name</label>
             <input
               id="demo-name"
+              placeholder="Demo Student"
               type="text"
               required
               maxlength="80"
@@ -619,6 +639,7 @@
             <label for="demo-email">Demo email</label>
             <input
               id="demo-email"
+              placeholder="student@example.test"
               type="email"
               required
               maxlength="120"
@@ -633,10 +654,12 @@
               Place demo order
             </button>
           </form>
-          <p id="checkout-status" role="status"></p>
-          <h3>Order history</h3>
-          <p id="history-status">No demo orders saved in this browser yet.</p>
-          <ul id="order-history" class="bag-items"></ul>
+          <section id="saved-orders" aria-labelledby="saved-orders-title">
+            <h3 id="saved-orders-title">Order history</h3>
+            <p id="checkout-status" role="status"></p>
+            <p id="history-status">No demo orders saved in this browser yet.</p>
+            <ul id="order-history" class="bag-items"></ul>
+          </section>
         </div>
       </section>
     </main>

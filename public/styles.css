@@ -1578,6 +1578,12 @@ legend {
   overflow-wrap: anywhere;
 }
 
-#build-results code {
-  overflow-wrap: anywhere;
+.product-quantity {
+  display: grid;
+  justify-items: start;
+  gap: 0.35rem;
+}
+
+.product-quantity input[type="number"] {
+  inline-size: 4.5rem;
 }

@@ -144,9 +144,17 @@ Use only synthetic checkout details, with no real payment or card collection. Ke
 - **Change:** Added the outfit-first/tee-first comparison, learner-selected lead, five stories with observable checks, carried-forward identity/persuasion and a concrete SQLite/demo-checkout plan. AI drafted the features and checks; the learner supplied the approach choice and its audience reasoning.
 - **Open question:** Does a small outfit-first entry reduce overload while keeping tee selection easy to find? This remains untested.
 
-## Build
+## Build A/B
 
-[Build A/B](https://starlynn73.github.io/IS117007/build-ab.html)
+- [Version A storefront](https://starlynn73.github.io/IS117007/) and [style guide](https://starlynn73.github.io/IS117007/styleguide.html).
+- [Version B storefront](https://starlynn73.github.io/IS117007/version-b.html) and [style guide](https://starlynn73.github.io/IS117007/version-b-guide.html).
+- [Repository](https://github.com/Starlynn73/IS117007) and [setup instructions](../README.md#start-here).
+
+Both versions use On the Go's green and cream palette, the same audience, product data, and page sections in the same order. Version B applies Swiss modernist-inspired rules, aligned grids, and sans-serif headlines to the shared brand. The initial Plan above records the earlier layout proposal.
+
+Both pages let shoppers select a size and quantity before adding the tee. Checkout shows fictional examples. Order history keeps the order reference, items, and total in the same browser.
+
+**Launch choice:** Pending learner comparison of the revised layouts.
 
 ## Improve
 
