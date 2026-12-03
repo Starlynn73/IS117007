@@ -154,6 +154,11 @@ Both versions use On the Go's green and cream palette, the same audience, produc
 
 Both pages let shoppers select a size and quantity before adding the tee. Checkout shows fictional examples. Order history keeps the order reference, items, and total in the same browser.
 
+**Chromium check results:** Both storefronts rejected a missing size, zero quantity, and an invalid email without placing an order. Two size-M shirts totaled $56.00. Reducing the quantity to one updated the total to $28.00. After checkout and reload, the original $56.00 total and order reference were visible in Order history in the same browser.
+
+- Version A reference: `OTG-16E335C2-5377-4F9D-80AC-185A9C961AF0`
+- Version B reference: `OTG-8E686495-0C4D-4FEF-AE21-2567B0981D00`
+
 **Launch choice:** Pending learner comparison of the revised layouts.
 
 ## Improve
