@@ -9,53 +9,183 @@
   const bagStatus = document.querySelector("#bag-status");
   const bagItems = document.querySelector("#bag-items");
   const clearBag = document.querySelector("#clear-bag");
+  const checkout = document.querySelector("#checkout");
+  const checkoutStatus = document.querySelector("#checkout-status");
+  const placeOrder = document.querySelector("#place-order");
+  const name = document.querySelector("#demo-name");
+  const email = document.querySelector("#demo-email");
+  const historyList = document.querySelector("#order-history");
+  const historyStatus = document.querySelector("#history-status");
+  const storageKey = "is117007-on-the-go-orders-v1";
+  const unitCents = 2800;
+  const money = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+  });
+  const currency = (cents) => money.format(cents / 100);
   const sizes = ["S", "M", "L", "XL"];
-  const bag = [];
+  const bag = new Map();
+  const sizeInputs = Array.from(form.querySelectorAll('input[name="size"]'));
+  document.querySelector("#unit-price").textContent = currency(unitCents);
+
+  const renderSummary = () => {
+    const count = Array.from(bag.values()).reduce(
+      (sum, quantity) => sum + quantity,
+      0,
+    );
+    bagCount.textContent = String(count);
+    document.querySelector("#bag-total").textContent =
+      "Demo total: " + currency(count * unitCents);
+    clearBag.disabled = count === 0;
+    placeOrder.disabled = count === 0;
+    return count;
+  };
 
   const renderBag = () => {
-    bagCount.textContent = String(bag.length);
-    clearBag.disabled = bag.length === 0;
+    renderSummary();
     bagItems.replaceChildren();
-    sizes.forEach((size) => {
-      const quantity = bag.filter((item) => item === size).length;
-      if (!quantity) return;
+    for (const [size, quantity] of bag) {
       const item = document.createElement("li");
-      item.textContent = `White T-shirt · Size ${size} · Quantity ${quantity}`;
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      const remove = document.createElement("button");
+      label.textContent = "Size " + size + " quantity ";
+      input.type = "number";
+      input.min = "1";
+      input.max = "99";
+      input.step = "1";
+      input.value = String(quantity);
+      input.addEventListener("change", () => {
+        const next = input.valueAsNumber;
+        if (!Number.isInteger(next) || next < 1 || next > 99) {
+          input.value = String(bag.get(size));
+          bagStatus.textContent =
+            "Enter a whole quantity from 1 to 99. Your previous quantity was kept.";
+          return;
+        }
+        bag.set(size, next);
+        renderSummary();
+        bagStatus.textContent =
+          "Updated size " + size + " to quantity " + next + ".";
+      });
+      remove.type = "button";
+      remove.className = "text-button";
+      remove.textContent = "Remove size " + size;
+      remove.addEventListener("click", () => {
+        bag.delete(size);
+        renderBag();
+        bagStatus.textContent = "Removed size " + size + ".";
+        (
+          bagItems.querySelector("button") || form.querySelector("button")
+        ).focus();
+      });
+      label.append(input);
+      item.append(label, " ", remove);
       bagItems.append(item);
-    });
+    }
   };
+
+  const readOrders = () => JSON.parse(localStorage.getItem(storageKey) || "[]");
+  const renderHistory = (orders) => {
+    historyList.replaceChildren();
+    historyStatus.hidden = orders.length > 0;
+    for (const order of orders) {
+      const row = document.createElement("li");
+      const items = order.items
+        .map(([size, quantity]) => "Size " + size + " x " + quantity)
+        .join(", ");
+      row.textContent =
+        order.reference + " | " + currency(order.totalCents) + " | " + items;
+      historyList.append(row);
+    }
+  };
+  try {
+    renderHistory(readOrders());
+  } catch {
+    historyStatus.textContent =
+      "Saved demo orders could not be opened in this browser.";
+  }
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const selected = form.querySelector('input[name="size"]:checked');
-    if (!selected || !sizes.includes(selected.value)) {
+    const size = sizeInputs.find((input) => input.checked)?.value;
+    if (!sizes.includes(size)) {
       sizeError.hidden = false;
-      form.querySelectorAll('input[name="size"]').forEach((input) => {
-        input.setAttribute("aria-invalid", "true");
-      });
-      form.querySelector('input[name="size"]').focus();
+      sizeInputs.forEach((input) => input.setAttribute("aria-invalid", "true"));
+      sizeInputs[0].focus();
       return;
     }
-
-    sizeError.hidden = true;
-    bag.push(selected.value);
+    const quantity = bag.get(size) || 0;
+    if (quantity >= 99) {
+      bagStatus.textContent = "The demo bag allows up to 99 per size.";
+      return;
+    }
+    bag.set(size, quantity + 1);
     renderBag();
-    const itemWord = bag.length === 1 ? "item" : "items";
-    bagStatus.textContent = `Added a white T-shirt in size ${selected.value}. Your demo bag has ${bag.length} ${itemWord}.`;
+    bagStatus.textContent = "Added a white T-shirt in size " + size + ".";
   });
 
   form.addEventListener("change", () => {
     sizeError.hidden = true;
-    form.querySelectorAll('input[name="size"]').forEach((input) => {
-      input.removeAttribute("aria-invalid");
-    });
+    sizeInputs.forEach((input) => input.removeAttribute("aria-invalid"));
   });
 
   clearBag.addEventListener("click", () => {
-    bag.length = 0;
+    bag.clear();
     renderBag();
     bagStatus.textContent =
       "Your demo bag is empty. Choose a size to try it again.";
-    form.querySelector('input[name="size"]:checked')?.focus();
+    sizeInputs.find((input) => input.checked)?.focus();
+  });
+
+  checkout.addEventListener("input", (event) => {
+    event.target.removeAttribute("aria-invalid");
+  });
+  checkout.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!bag.size) return;
+    const invalid = !name.value.trim()
+      ? name
+      : !email.validity.valid ||
+          !email.value.toLowerCase().endsWith("@example.test")
+        ? email
+        : null;
+    if (invalid) {
+      invalid.setAttribute("aria-invalid", "true");
+      checkoutStatus.textContent =
+        invalid === name
+          ? "Enter a fictional name."
+          : "Enter a demo email such as student@example.test.";
+      invalid.focus();
+      return;
+    }
+
+    const items = Array.from(bag);
+    const totalCents = items.reduce(
+      (sum, [, quantity]) => sum + quantity * unitCents,
+      0,
+    );
+    const reference = "OTG-" + crypto.randomUUID().toUpperCase();
+    let orders;
+    try {
+      orders = [{ reference, totalCents, items }, ...readOrders()];
+      localStorage.setItem(storageKey, JSON.stringify(orders));
+    } catch {
+      checkoutStatus.textContent =
+        "The order could not be saved. Your demo bag is ready to retry.";
+      return;
+    }
+    renderHistory(orders);
+    bag.clear();
+    renderBag();
+    checkout.reset();
+    checkoutStatus.textContent =
+      "Demo order saved. Reference " +
+      reference +
+      ". Total " +
+      currency(totalCents) +
+      ".";
+    checkoutStatus.tabIndex = -1;
+    checkoutStatus.focus();
   });
 })();

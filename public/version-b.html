@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="On the Go: a white tee, outfit inspiration and room to make it yours. A classroom storefront with a temporary demo bag."
+    />
+    <title>On the Go - Your plans. Your way.</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css?v=build-ab" />
+    <link rel="stylesheet" href="version-b.css" />
+    <script src="shop.js?v=storefront-ab" defer></script>
+    <script src="outfits.js?v=style-002" defer></script>
+  </head>
+  <body class="swiss-store">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <aside class="starter-notice" aria-label="Demo information">
+      <span>Classroom concept store � Demo checkout with fictional details</span
+      ><a href="research/index.html">Research notebook ?</a>
+    </aside>
+    <header class="site-header wrap">
+      <a
+        class="brand-link"
+        href="version-b.html"
+        aria-label="On the Go storefront home"
+        ><img
+          class="wordmark"
+          src="assets/on-the-go-wordmark.svg"
+          alt="On the Go"
+          width="175"
+          height="36"
+      /></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="#outfits">Outfit ideas</a
+        ><a class="nav-link" href="#product-title">The white tee</a
+        ><a class="nav-link" href="version-b-guide.html">Style guide</a>
+      </nav>
+      <a class="bag-link" href="#demo-bag" aria-label="View demo bag"
+        >Demo bag <span id="bag-count" class="bag-count">0</span></a
+      >
+    </header>
+    <main id="main">
+      <nav class="wrap build-nav" aria-label="Storefront versions">
+        <a href="index.html">A: Outfit first</a>
+        <a href="version-b.html" aria-current="page">B: Tee first</a>
+        <a href="build-ab.html">Build A/B</a>
+      </nav>
+      <section
+        id="tee"
+        class="product-section wrap"
+        aria-labelledby="product-title"
+      >
+        <div class="product-visual product-detail-photo">
+          <img
+            class="shirt-image"
+            src="assets/on-the-go-streetwear-v2.png"
+            alt="AI-generated close view of the plain white tee worn in the streetwear styling concept"
+            width="1024"
+            height="1536"
+          />
+          <p class="image-caption">White tee / illustrative styling image</p>
+        </div>
+        <div class="product-information">
+          <p class="eyebrow">On the Go / Demo product</p>
+          <h1 id="product-title">The white tee.</h1>
+          <p class="product-intro">
+            One starting point. Plenty of possibilities.
+          </p>
+          <p class="muted product-description">
+            Try a size in the demo bag. Product fabric, fit and care details
+            have not been supplied, so these images are outfit inspiration
+            rather than a sizing guide.
+          </p>
+          <div class="price-row">
+            <p class="price"><span id="unit-price">$28</span> USD</p>
+            <span class="micro-label">Fictional demo price</span>
+          </div>
+          <form id="product-form" class="product-form" novalidate>
+            <fieldset aria-describedby="size-help size-error">
+              <legend>Choose a size</legend>
+              <p id="size-help" class="field-help">
+                Demo sizes: S, M, L, and XL.
+              </p>
+              <div class="size-options">
+                <label class="size-option"
+                  ><input type="radio" name="size" value="S" /><span
+                    >S</span
+                  ></label
+                >
+                <label class="size-option"
+                  ><input type="radio" name="size" value="M" /><span
+                    >M</span
+                  ></label
+                >
+                <label class="size-option"
+                  ><input type="radio" name="size" value="L" /><span
+                    >L</span
+                  ></label
+                >
+                <label class="size-option"
+                  ><input type="radio" name="size" value="XL" /><span
+                    >XL</span
+                  ></label
+                >
+              </div>
+              <p id="size-error" class="field-error" role="alert" hidden>
+                Choose a size before adding the shirt to your demo bag.
+              </p>
+            </fieldset>
+            <button class="button button-primary add-button" type="submit">
+              Add to demo bag <span aria-hidden="true">?</span>
+            </button>
+          </form>
+          <p class="demo-disclaimer">
+            Classroom simulation. Use fictional details only. The bag resets on
+            refresh. Saved demo orders stay in this browser.
+          </p>
+          <dl class="product-facts">
+            <div>
+              <dt>Color</dt>
+              <dd>White</dd>
+            </div>
+            <div>
+              <dt>Brand</dt>
+              <dd>On the Go</dd>
+            </div>
+            <div>
+              <dt>Product details</dt>
+              <dd>Not supplied; demo only</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <section
+        id="demo-bag"
+        class="bag-section wrap"
+        aria-labelledby="bag-title"
+      >
+        <div>
+          <p class="eyebrow">Try it out</p>
+          <h2 id="bag-title">Your demo bag.</h2>
+        </div>
+        <div class="bag-details">
+          <p
+            id="bag-status"
+            class="bag-message"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            Your demo bag is empty. Choose a size to try it.
+          </p>
+          <ul id="bag-items" class="bag-items"></ul>
+          <button id="clear-bag" class="text-button" type="button" disabled>
+            Empty demo bag
+          </button>
+          <p id="bag-total">Demo total: $0.00</p>
+          <p class="field-help">
+            Tax and shipping are outside this simulation.
+          </p>
+          <form id="checkout" class="product-form" novalidate>
+            <h3>Demo checkout</h3>
+            <p class="field-help">
+              Use a fictional name and an example.test email. No payment is
+              collected.
+            </p>
+            <label for="demo-name">Demo name</label>
+            <input
+              id="demo-name"
+              type="text"
+              required
+              maxlength="80"
+              aria-describedby="checkout-status"
+            />
+            <label for="demo-email">Demo email</label>
+            <input
+              id="demo-email"
+              type="email"
+              required
+              maxlength="120"
+              aria-describedby="checkout-status"
+            />
+            <button
+              id="place-order"
+              type="submit"
+              class="button button-primary"
+              disabled
+            >
+              Place demo order
+            </button>
+          </form>
+          <p id="checkout-status" role="status"></p>
+          <h3>Order history</h3>
+          <p id="history-status">No demo orders saved in this browser yet.</p>
+          <ul id="order-history" class="bag-items"></ul>
+        </div>
+      </section>
+      <section class="campaign-hero wrap" aria-labelledby="hero-title">
+        <div class="campaign-copy">
+          <p class="eyebrow">One white tee. Your own style.</p>
+          <h2 id="hero-title">Your plans.<br />Your way.</h2>
+          <p class="campaign-promise">
+            Your go-to white tee for putting together a confident look, wherever
+            your plans take you.
+          </p>
+          <a class="button button-primary" href="#outfits"
+            >Find your outfit <span aria-hidden="true">?</span></a
+          >
+        </div>
+        <figure class="campaign-photo">
+          <img
+            src="assets/on-the-go-streetwear-v2.png"
+            alt="AI-generated outfit inspiration: a Black man in a plain white tee, relaxed blue jeans, silver chain and statement sneakers"
+            width="1024"
+            height="1536"
+            fetchpriority="high"
+          />
+          <figcaption>
+            <span>01 / Streetwear</span
+            ><span>AI-generated styling concept</span>
+          </figcaption>
+        </figure>
+      </section>
+      <section
+        class="outfit-section wrap"
+        id="outfits"
+        aria-labelledby="outfits-title"
+      >
+        <div class="outfit-heading">
+          <div>
+            <p class="eyebrow">A starting point, not a rule</p>
+            <h2 id="outfits-title">Make it yours.</h2>
+          </div>
+          <p>
+            Start with pieces you own. Borrow a pairing, switch an accessory, or
+            take the whole look in your own direction. Explore six starting
+            points, with styling open to all genders.
+          </p>
+        </div>
+        <nav class="outfit-jumps" aria-label="Choose an outfit idea">
+          <a href="#look-streetwear">Streetwear</a
+          ><a href="#look-casual">Clean casual</a
+          ><a href="#look-smart-casual">Smart casual</a
+          ><a href="#look-sporty">Sporty casual</a
+          ><a href="#look-layered">Easy layers</a
+          ><a href="#look-weekend">Relaxed weekend</a>
+        </nav>
+        <div class="outfit-grid">
+          <article
+            class="outfit-card"
+            id="look-streetwear"
+            aria-labelledby="streetwear-title"
+          >
+            <img
+              class="outfit-photo"
+              src="assets/on-the-go-streetwear-v2.png"
+              alt="AI-generated streetwear look worn by a Black man: white tee, blue jeans, silver chain and gray-and-white sneakers"
+              width="1024"
+              height="1536"
+              loading="lazy"
+            />
+            <div class="outfit-card-copy">
+              <p class="eyebrow">01 / Plans with friends</p>
+              <h3 id="streetwear-title">Streetwear, your way.</h3>
+              <p>
+                Relaxed jeans and statement sneakers give the white tee a
+                direction. Add a slim chain or a simple watch; let one detail
+                lead.
+              </p>
+              <p class="outfit-tip">
+                <strong>Try this:</strong> echo a sneaker color in an accessory.
+                Use what you own; nothing needs to match perfectly.
+              </p>
+              <p class="outfit-swap">
+                <strong>Use what you own:</strong> Any jeans and your everyday
+                sneakers work. The idea is the pairing, not a particular brand.
+              </p>
+              <button
+                class="button button-secondary save-look"
+                type="button"
+                data-look="streetwear"
+                data-look-name="Streetwear"
+                aria-expanded="false"
+                aria-controls="streetwear-plan"
+              >
+                Save streetwear for my plans <span aria-hidden="true">?</span>
+              </button>
+              <div class="look-plan" id="streetwear-plan" hidden>
+                <h4>Your streetwear checklist</h4>
+                <ul>
+                  <li>A white tee</li>
+                  <li>Relaxed jeans</li>
+                  <li>Your statement sneakers</li>
+                  <li>One accessory you like: a chain or watch</li>
+                </ul>
+                <p>
+                  A starting point for the look you chose. Save is temporary and
+                  clears on refresh.
+                </p>
+                <a href="#product-title">Try the white tee in the demo bag </a
+                ><button
+                  class="text-button remove-look"
+                  type="button"
+                  data-look="streetwear"
+                >
+                  Remove saved streetwear look
+                </button>
+              </div>
+            </div>
+          </article>
+          <article
+            class="outfit-card"
+            id="look-casual"
+            aria-labelledby="casual-title"
+          >
+            <img
+              class="outfit-photo"
+              src="assets/on-the-go-clean-casual-v1.png"
+              alt="AI-generated clean casual look worn by a Black woman: white tee, black trousers, simple sneakers, silver jewelry and a dark shoulder bag"
+              width="1024"
+              height="1536"
+              loading="lazy"
+            />
+            <div class="outfit-card-copy">
+              <p class="eyebrow">02 / From class to coffee</p>
+              <h3 id="casual-title">Clean casual, easy.</h3>
+              <p>
+                Pair the tee with relaxed trousers and simple sneakers. A belt,
+                small hoops or a shoulder bag can give familiar basics a
+                finishing touch.
+              </p>
+              <p class="outfit-tip">
+                <strong>Try this:</strong> choose one accessory to repeat a
+                color or shape. Keep the rest as simple as you like.
+              </p>
+              <p class="outfit-swap">
+                <strong>Use what you own:</strong> Use dark jeans if you do not
+                have trousers. Try your usual tote instead of a shoulder bag.
+              </p>
+              <button
+                class="button button-secondary save-look"
+                type="button"
+                data-look="casual"
+                data-look-name="Clean casual"
+                aria-expanded="false"
+                aria-controls="casual-plan"
+              >
+                Save clean casual for my plans <span aria-hidden="true">?</span>
+              </button>
+              <div class="look-plan" id="casual-plan" hidden>
+                <h4>Your clean casual checklist</h4>
+                <ul>
+                  <li>A white tee</li>
+                  <li>Relaxed trousers</li>
+                  <li>Simple sneakers</li>
+                  <li>A finishing detail: a belt, hoops or bag</li>
+                </ul>
+                <p>
+                  A starting point for the look you chose. Save is temporary and
+                  clears on refresh.
+                </p>
+                <a href="#product-title">Try the white tee in the demo bag </a
+                ><button
+                  class="text-button remove-look"
+                  type="button"
+                  data-look="casual"
+                >
+                  Remove saved clean casual look
+                </button>
+              </div>
+            </div>
+          </article>
+          <article
+            class="outfit-card"
+            id="look-smart-casual"
+            aria-labelledby="smart-casual-title"
+          >
+            <img
+              class="outfit-photo"
+              src="assets/on-the-go-smart-casual-v1.png"
+              alt="AI-generated smart casual outfit on a Black man: white tee, open charcoal blazer, relaxed dark trousers, black loafers and a watch"
+              width="1024"
+              height="1536"
+              loading="lazy"
+            />
+            <div class="outfit-card-copy">
+              <p class="eyebrow">03 / A presentation or dinner</p>
+              <h3 id="smart-casual-title">A little more put together.</h3>
+              <p>
+                Let a white tee soften an open blazer and dark trousers. Simple
+                loafers and a watch finish the look without adding much fuss.
+              </p>
+              <p class="outfit-tip">
+                <strong>Try this:</strong> leave the blazer open so the white
+                tee gives the dark layers a clear contrast.
+              </p>
+              <p class="outfit-swap">
+                <strong>Use what you own:</strong> Try an open cardigan or an
+                overshirt instead of a blazer, and clean sneakers instead of
+                loafers. Check your event's dress expectations.
+              </p>
+              <button
+                class="button button-secondary save-look"
+                type="button"
+                data-look="smart-casual"
+                data-look-name="Smart casual"
+                aria-expanded="false"
+                aria-controls="smart-casual-plan"
+              >
+                Save smart casual for my plans <span aria-hidden="true">?</span>
+              </button>
+              <div class="look-plan" id="smart-casual-plan" hidden>
+                <h4>Your smart casual checklist</h4>
+                <ul>
+                  <li>A white tee</li>
+                  <li>An open blazer, cardigan or overshirt</li>
+                  <li>Dark trousers or neat dark jeans</li>
+                  <li>Loafers or clean sneakers</li>
+                </ul>
+                <p>
+                  A starting point for the look you chose. Save is temporary and
+                  clears on refresh.
+                </p>
+                <a href="#product-title">Try the white tee in the demo bag </a
+                ><button
+                  class="text-button remove-look"
+                  type="button"
+                  data-look="smart-casual"
+                >
+                  Remove saved smart casual look
+                </button>
+              </div>
+            </div>
+          </article>
+          <article
+            class="outfit-card"
+            id="look-sporty"
+            aria-labelledby="sporty-title"
+          >
+            <img
+              class="outfit-photo"
+              src="assets/on-the-go-sporty-v1.png"
+              alt="AI-generated sporty casual outfit on a Black woman: white tee, charcoal drawstring track pants, gray sneakers, canvas tote and a cap held in one hand"
+              width="1024"
+              height="1536"
+              loading="lazy"
+            />
+            <div class="outfit-card-copy">
+              <p class="eyebrow">04 / A laid-back campus day</p>
+              <h3 id="sporty-title">Easy does it.</h3>
+              <p>
+                A plain tee, loose track pants and everyday sneakers make an
+                easy off-duty combination. A tote or cap adds a useful finishing
+                detail.
+              </p>
+              <p class="outfit-tip">
+                <strong>Try this:</strong> keep the tee simple and let the
+                relaxed shape of the trousers set the mood.
+              </p>
+              <p class="outfit-swap">
+                <strong>Use what you own:</strong> Use joggers, drawstring
+                trousers or leggings you already own. Choose your everyday
+                trainers; this is styling inspiration, not a performance claim.
+              </p>
+              <button
+                class="button button-secondary save-look"
+                type="button"
+                data-look="sporty"
+                data-look-name="Sporty casual"
+                aria-expanded="false"
+                aria-controls="sporty-plan"
+              >
+                Save sporty casual for my plans
+                <span aria-hidden="true">?</span>
+              </button>
+              <div class="look-plan" id="sporty-plan" hidden>
+                <h4>Your sporty casual checklist</h4>
+                <ul>
+                  <li>A white tee</li>
+                  <li>Track pants, joggers or leggings</li>
+                  <li>Your everyday trainers</li>
+                  <li>An optional tote or cap</li>
+                </ul>
+                <p>
+                  A starting point for the look you chose. Save is temporary and
+                  clears on refresh.
+                </p>
+                <a href="#product-title">Try the white tee in the demo bag </a
+                ><button
+                  class="text-button remove-look"
+                  type="button"
+                  data-look="sporty"
+                >
+                  Remove saved sporty casual look
+                </button>
+              </div>
+            </div>
+          </article>
+          <article
+            class="outfit-card"
+            id="look-layered"
+            aria-labelledby="layered-title"
+          >
+            <img
+              class="outfit-photo"
+              src="assets/on-the-go-layered-v1.png"
+              alt="AI-generated layered outfit on a Black man: white tee under an open olive overshirt, straight dark jeans and tan boots"
+              width="1024"
+              height="1536"
+              loading="lazy"
+            />
+            <div class="outfit-card-copy">
+              <p class="eyebrow">05 / A cooler day out</p>
+              <h3 id="layered-title">One extra layer. New direction.</h3>
+              <p>
+                Wear an olive overshirt open over the tee, then add straight
+                jeans and boots. The white layer breaks up darker pieces and
+                keeps the outfit easy to read.
+              </p>
+              <p class="outfit-tip">
+                <strong>Try this:</strong> leave the outer shirt open and fold
+                the cuffs once for a more relaxed finish.
+              </p>
+              <p class="outfit-swap">
+                <strong>Use what you own:</strong> A denim shirt, flannel or
+                light jacket can replace the overshirt. Sneakers work if boots
+                are not your thing.
+              </p>
+              <button
+                class="button button-secondary save-look"
+                type="button"
+                data-look="layered"
+                data-look-name="Easy layers"
+                aria-expanded="false"
+                aria-controls="layered-plan"
+              >
+                Save easy layers for my plans <span aria-hidden="true">?</span>
+              </button>
+              <div class="look-plan" id="layered-plan" hidden>
+                <h4>Your easy layers checklist</h4>
+                <ul>
+                  <li>A white tee</li>
+                  <li>An open overshirt, denim shirt or light jacket</li>
+                  <li>Straight jeans</li>
+                  <li>Boots or sneakers</li>
+                </ul>
+                <p>
+                  A starting point for the look you chose. Save is temporary and
+                  clears on refresh.
+                </p>
+                <a href="#product-title">Try the white tee in the demo bag </a
+                ><button
+                  class="text-button remove-look"
+                  type="button"
+                  data-look="layered"
+                >
+                  Remove saved easy layers look
+                </button>
+              </div>
+            </div>
+          </article>
+          <article
+            class="outfit-card"
+            id="look-weekend"
+            aria-labelledby="weekend-title"
+          >
+            <img
+              class="outfit-photo"
+              src="assets/on-the-go-weekend-v1.png"
+              alt="AI-generated relaxed weekend outfit on a Black woman: white tee tucked into sand-colored knee-length shorts, white sneakers and an understated crossbody bag"
+              width="1024"
+              height="1536"
+              loading="lazy"
+            />
+            <div class="outfit-card-copy">
+              <p class="eyebrow">06 / A walk or weekend catch-up</p>
+              <h3 id="weekend-title">Keep the weekend simple.</h3>
+              <p>
+                Tuck the tee loosely into sand-colored shorts and keep the shoes
+                simple. A small crossbody bag gives you one less thing to carry.
+              </p>
+              <p class="outfit-tip">
+                <strong>Try this:</strong> try a loose front tuck to change the
+                shape without needing a different tee.
+              </p>
+              <p class="outfit-swap">
+                <strong>Use what you own:</strong> Use shorts you own, a skirt
+                or lightweight trousers. Any practical bag and familiar sneakers
+                can carry the idea.
+              </p>
+              <button
+                class="button button-secondary save-look"
+                type="button"
+                data-look="weekend"
+                data-look-name="Relaxed weekend"
+                aria-expanded="false"
+                aria-controls="weekend-plan"
+              >
+                Save relaxed weekend for my plans
+                <span aria-hidden="true">?</span>
+              </button>
+              <div class="look-plan" id="weekend-plan" hidden>
+                <h4>Your relaxed weekend checklist</h4>
+                <ul>
+                  <li>A white tee</li>
+                  <li>Shorts, a skirt or lightweight trousers</li>
+                  <li>Simple sneakers</li>
+                  <li>An optional crossbody bag or tote</li>
+                </ul>
+                <p>
+                  A starting point for the look you chose. Save is temporary and
+                  clears on refresh.
+                </p>
+                <a href="#product-title">Try the white tee in the demo bag </a
+                ><button
+                  class="text-button remove-look"
+                  type="button"
+                  data-look="weekend"
+                >
+                  Remove saved relaxed weekend look
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p
+          id="look-status"
+          class="field-help"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          Save a look if it fits your plans. No sign-up or purchase needed.
+        </p>
+        <p class="concept-note">
+          AI-generated outfit inspiration, not photographs of a tested product.
+          Jeans, trousers, shoes and accessories are styling examples, not items
+          sold here. Use these ideas with any tee you already own.
+        </p>
+      </section>
+    </main>
+    <footer class="site-footer wrap">
+      <p>On the Go / IS117 brand concept</p>
+      <p class="footer-tagline">Your plans. Your way.</p>
+      <a href="studio.html">Studio overview ?</a>
+    </footer>
+  </body>
+</html>
