@@ -73,7 +73,7 @@ Use supported facts and clearly labeled demo information; do not invent reviews,
 
 - [Browsable research notebook](../public/research/index.html): [landscape](../public/research/landscape.html), [UNIQLO](../public/research/uniqlo.html), [H&M](../public/research/hm.html), [Everlane](../public/research/everlane.html), [audience and direction](../public/research/direction.html), [proposed next stories/checks](../public/research/next-steps.html), and [sources/limits](../public/research/sources.html). All twelve original screen captures are embedded and can be opened at full size. The PDF has been replaced by HTML; previous evidence is recoverable from Git history.
 - [Brand Studio decisions](../SPEC.md), [earlier reviewed learning record](../LEARNING.md), [kept feature PR #2](https://github.com/Starlynn73/IS117007/pull/2).
-- Existing implementation: [storefront](../public/index.html), [live style guide](../public/styleguide.html), [two original visual routes](../public/explorations/).
+- Existing implementation: [storefront](../public/index.html), [live style guide](https://github.com/Starlynn73/IS117007/blob/0d6ab0fafa9a2343af5ab16e67ad85692ff76a8b/public/styleguide.html), [two original visual routes](../public/explorations/).
 - AI assisted with site inspection, screenshots, framework interpretation and drafting. The learner approved competitors, chose the styling position and primary situation, and explained the ready-to-copy benefit. The learner explicitly confirmed the accuracy of the “Audience choice and reason” section before publication.
 - Site inspection reached checkout entry without entering contact or payment information or placing orders. It does not establish final delivered prices, fulfillment or return performance.
 
@@ -117,7 +117,7 @@ Both versions keep the same white tee, fictional $28 demo price, copy, six looks
 - **Reciprocity:** Free outfit recipes and owned-piece substitutions, without signup or purchase.
 - **Consistency:** Optional save-look action opens the matching checklist. It can be removed, stays separate from the bag and does not force a purchase. Do not treat required size selection as consistency.
 
-Reuse [SPEC](../SPEC.md), [shared styles](../public/styles.css), [logo](../public/assets/on-the-go-wordmark.svg), [style guide](../public/styleguide.html) and [existing outfit behavior](../public/outfits.js). Keep BRAND-001's original scope separate from the final-store additions below.
+Reuse [SPEC](../SPEC.md), [shared styles](../public/styles.css), [logo](../public/assets/on-the-go-wordmark.svg), [style guide](https://github.com/Starlynn73/IS117007/blob/0d6ab0fafa9a2343af5ab16e67ad85692ff76a8b/public/styleguide.html) and [existing outfit behavior](../public/outfits.js). Keep BRAND-001's original scope separate from the final-store additions below.
 
 ### Five stories, essential features and observable checks
 
@@ -146,8 +146,8 @@ Use only synthetic checkout details, with no real payment or card collection. Ke
 
 ## Build A/B
 
-- [Version A storefront](https://starlynn73.github.io/IS117007/) and [style guide](https://starlynn73.github.io/IS117007/styleguide.html).
-- [Version B storefront](https://starlynn73.github.io/IS117007/version-b.html) and [style guide](https://starlynn73.github.io/IS117007/version-b-guide.html).
+- [Version A storefront](https://starlynn73.github.io/IS117007/).
+- [Version B storefront](https://starlynn73.github.io/IS117007/version-b.html).
 - [Repository](https://github.com/Starlynn73/IS117007) and [setup instructions](../README.md#start-here).
 
 Both versions use On the Go's green and cream palette, the same audience, product data, and page sections in the same order. Version B applies Swiss modernist-inspired rules, aligned grids, and sans-serif headlines to the shared brand. The initial Plan above records the earlier layout proposal.
@@ -159,7 +159,9 @@ Both pages let shoppers select a size and quantity before adding the tee. Checko
 - Version A reference: `OTG-16E335C2-5377-4F9D-80AC-185A9C961AF0`
 - Version B reference: `OTG-8E686495-0C4D-4FEF-AE21-2567B0981D00`
 
-**Launch choice:** Pending learner comparison of the revised layouts.
+**Checkout revision check:** Both versions accepted a valid sample email, showed a $56.00 confirmation for two size-M shirts, and displayed the saved order after reload. The reference remains available under Order details.
+
+**Launch choice: Version A.** The typography is one of the first things I notice when I shop. Version A’s elegant font makes the site more visually appealing and reflects what I want On the Go to do: make a simple white T-shirt feel elevated.
 
 ## Improve
 

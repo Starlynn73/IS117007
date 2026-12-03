@@ -46,32 +46,29 @@ for (const version of ["a", "b"]) {
       await quantity.fill("2");
       await quantity.press("Tab");
 
-      await page.getByLabel("Demo name").fill("Demo Student");
       await page.getByLabel("Demo email").fill("invalid");
       await place.click();
-      await expect(page.locator("#checkout-status")).toContainText(
-        "Enter a demo email",
+      await expect(page.locator("#checkout-error")).toContainText(
+        "Enter a valid email",
       );
       await expect(page.locator("#order-history li")).toHaveCount(0);
-      await page.getByLabel("Demo email").fill("student@example.test");
+      await page.getByLabel("Demo email").fill("student@example.com");
       await place.click();
       const confirmation = page.locator("#checkout-status");
       await expect(confirmation).toContainText("Total $56.00");
-      const reference = (await confirmation.innerText()).match(
-        /OTG-[A-F0-9-]+/,
-      )[0];
+      await expect(confirmation).not.toContainText("OTG-");
       await expect(page).toHaveURL(/#saved-orders$/);
       await page.reload();
-      await expect(page.locator("#order-history li")).toHaveText(
-        reference + " | $56.00 | Size M x 2",
-      );
-      await expect(page.locator("#order-history li")).toBeInViewport();
+      const savedOrder = page.locator("#order-history li");
+      await expect(savedOrder).toContainText("$56.00");
+      await expect(savedOrder).toBeInViewport();
+      await savedOrder.getByText("Order details").click();
+      await expect(savedOrder.locator("details")).toContainText("OTG-");
       console.log(
         "Version " +
           version.toUpperCase() +
           " " +
-          reference +
-          " $56.00 confirmed after reload",
+          "$56.00 confirmed after reload",
       );
     },
   );

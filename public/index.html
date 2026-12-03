@@ -9,8 +9,8 @@
     />
     <title>On the Go - Your plans. Your way.</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="styles.css?v=checkout-v2" />
-    <script src="shop.js?v=checkout-v2" defer></script>
+    <link rel="stylesheet" href="styles.css?v=checkout-v3" />
+    <script src="shop.js?v=checkout-v3" defer></script>
     <script src="outfits.js?v=style-002" defer></script>
   </head>
   <body>
@@ -33,8 +33,7 @@
       /></a>
       <nav class="main-nav" aria-label="Main navigation">
         <a class="nav-link" href="#outfits">Outfit ideas</a
-        ><a class="nav-link" href="#product-title">The white tee</a
-        ><a class="nav-link" href="styleguide.html">Style guide</a>
+        ><a class="nav-link" href="#product-title">The white tee</a>
       </nav>
       <a class="bag-link" href="#demo-bag" aria-label="View demo bag"
         >Demo bag <span id="bag-count" class="bag-count">0</span></a
@@ -42,8 +41,8 @@
     </header>
     <main id="main">
       <nav class="wrap build-nav" aria-label="Storefront versions">
-        <a href="index.html" aria-current="page">A: Outfit first</a>
-        <a href="version-b.html">B: Tee first</a>
+        <a href="index.html" aria-current="page">Version A</a>
+        <a href="version-b.html">Version B</a>
         <a href="#saved-orders">Order history</a>
       </nav>
       <section class="campaign-hero wrap" aria-labelledby="hero-title">
@@ -604,38 +603,30 @@
           <h2 id="bag-title">Your demo bag.</h2>
         </div>
         <div class="bag-details">
-          <p
-            id="bag-status"
-            class="bag-message"
-            role="status"
-            aria-live="polite"
-            aria-atomic="true"
-          >
-            Your demo bag is empty. Choose a size to try it.
-          </p>
-          <ul id="bag-items" class="bag-items"></ul>
-          <button id="clear-bag" class="text-button" type="button" disabled>
-            Empty demo bag
-          </button>
-          <p id="bag-total">Demo total: $0.00</p>
-          <p class="field-help">
-            Tax and shipping are outside this simulation.
-          </p>
-          <form id="checkout" class="product-form" novalidate>
+          <div class="bag-summary">
+            <p
+              id="bag-status"
+              class="bag-message"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              Your demo bag is empty. Choose a size to try it.
+            </p>
+            <ul id="bag-items" class="bag-items"></ul>
+            <button id="clear-bag" class="text-button" type="button" disabled>
+              Empty demo bag
+            </button>
+            <p id="bag-total">Demo total: $0.00</p>
+            <p class="field-help">
+              Tax and shipping are outside this simulation.
+            </p>
+          </div>
+          <form id="checkout" class="product-form bag-checkout" novalidate>
             <h3>Demo checkout</h3>
             <p class="field-help">
-              Example: Demo Student and student@example.test. No payment is
-              collected.
+              Use a sample email such as student@example.test.
             </p>
-            <label for="demo-name">Demo name</label>
-            <input
-              id="demo-name"
-              placeholder="Demo Student"
-              type="text"
-              required
-              maxlength="80"
-              aria-describedby="checkout-status"
-            />
             <label for="demo-email">Demo email</label>
             <input
               id="demo-email"
@@ -643,7 +634,7 @@
               type="email"
               required
               maxlength="120"
-              aria-describedby="checkout-status"
+              aria-describedby="checkout-error"
             />
             <button
               id="place-order"
@@ -653,6 +644,7 @@
             >
               Place demo order
             </button>
+            <p id="checkout-error" class="field-error" role="alert" hidden></p>
           </form>
           <section id="saved-orders" aria-labelledby="saved-orders-title">
             <h3 id="saved-orders-title">Order history</h3>
@@ -666,7 +658,6 @@
     <footer class="site-footer wrap">
       <p>On the Go / IS117 brand concept</p>
       <p class="footer-tagline">Your plans. Your way.</p>
-      <a href="studio.html">Studio overview ?</a>
     </footer>
   </body>
 </html>
