@@ -4,6 +4,8 @@
   const form = document.querySelector("#product-form");
   if (!form) return;
 
+  const orderQuantity = document.querySelector("#product-quantity");
+  const quantityError = document.querySelector("#quantity-error");
   const sizeError = document.querySelector("#size-error");
   const bagCount = document.querySelector("#bag-count");
   const bagStatus = document.querySelector("#bag-status");
@@ -115,19 +117,36 @@
       sizeInputs[0].focus();
       return;
     }
-    const quantity = bag.get(size) || 0;
-    if (quantity >= 99) {
-      bagStatus.textContent = "The demo bag allows up to 99 per size.";
+    const requested = orderQuantity.valueAsNumber;
+    const quantity = (bag.get(size) || 0) + requested;
+    if (
+      !orderQuantity.validity.valid ||
+      !Number.isInteger(requested) ||
+      quantity > 99
+    ) {
+      quantityError.textContent =
+        quantity > 99
+          ? "The demo bag allows up to 99 shirts per size."
+          : "Enter a whole quantity from 1 to 99.";
+      quantityError.hidden = false;
+      orderQuantity.setAttribute("aria-invalid", "true");
+      orderQuantity.focus();
       return;
     }
-    bag.set(size, quantity + 1);
+    bag.set(size, quantity);
     renderBag();
-    bagStatus.textContent = "Added a white T-shirt in size " + size + ".";
+    bagStatus.textContent =
+      "Added " + requested + " in size " + size + " to your demo bag.";
   });
 
   form.addEventListener("change", () => {
     sizeError.hidden = true;
     sizeInputs.forEach((input) => input.removeAttribute("aria-invalid"));
+  });
+
+  orderQuantity.addEventListener("input", () => {
+    quantityError.hidden = true;
+    orderQuantity.removeAttribute("aria-invalid");
   });
 
   clearBag.addEventListener("click", () => {
@@ -185,6 +204,7 @@
       ". Total " +
       currency(totalCents) +
       ".";
+    history.replaceState(null, "", "#saved-orders");
     checkoutStatus.tabIndex = -1;
     checkoutStatus.focus();
   });

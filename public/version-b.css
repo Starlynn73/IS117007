@@ -1,15 +1,9 @@
 .swiss-store {
-  --swiss-paper: #f5f4ef;
-  --swiss-ink: #171817;
-  --swiss-accent: #a52519;
-
-  background: var(--swiss-paper);
-  color: var(--swiss-ink);
   font-family: Arial, Helvetica, sans-serif;
 }
 
 .swiss-store :is(h1, h2, h3, .price, .eyebrow) {
-  color: var(--swiss-ink);
+  color: var(--color-ink);
   font-family: inherit;
   font-style: normal;
   letter-spacing: -0.035em;
@@ -24,7 +18,7 @@
     .campaign-hero,
     #outfits
   ) {
-  border-block-start: 2px solid var(--swiss-ink);
+  border-block-start: 2px solid var(--color-ink);
 }
 
 .swiss-store .product-section {
@@ -35,7 +29,7 @@
   padding-block: 2rem;
 }
 
-.swiss-store #product-title {
+.swiss-store :is(#hero-title, #product-title) {
   font-size: clamp(2.75rem, 7vw, 6rem);
   line-height: 0.96;
 }
@@ -44,14 +38,8 @@
   border-radius: 0;
 }
 
-.swiss-store .button-primary {
-  border-color: var(--swiss-accent);
-  background: var(--swiss-accent);
-  color: white;
-}
-
 .swiss-store :is(.look-card, .product-facts > div) {
-  border-block-start: 1px solid var(--swiss-ink);
+  border-block-start: 1px solid var(--color-ink);
 }
 
 @media (width <= 700px) {

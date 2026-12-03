@@ -8,9 +8,7 @@ for (const version of ["a", "b"]) {
       const sections = await page
         .locator("main > section")
         .evaluateAll((nodes) => nodes.map((node) => node.id));
-      expect(sections.indexOf("tee") < sections.indexOf("outfits")).toBe(
-        version === "b",
-      );
+      expect(sections.indexOf("outfits")).toBeLessThan(sections.indexOf("tee"));
 
       const add = page.getByRole("button", { name: "Add to demo bag" });
       const place = page.getByRole("button", { name: "Place demo order" });
@@ -18,6 +16,15 @@ for (const version of ["a", "b"]) {
       await expect(page.locator("#size-error")).toBeVisible();
       await expect(place).toBeDisabled();
       await page.locator('input[name="size"][value="M"]').check();
+      const selection = page.getByRole("spinbutton", {
+        name: "Quantity",
+        exact: true,
+      });
+      await selection.fill("0");
+      await add.click();
+      await expect(page.locator("#quantity-error")).toBeVisible();
+      await expect(place).toBeDisabled();
+      await selection.fill("2");
       await add.click();
       const quantity = page.getByRole("spinbutton", {
         name: /Size M quantity/,
@@ -53,10 +60,12 @@ for (const version of ["a", "b"]) {
       const reference = (await confirmation.innerText()).match(
         /OTG-[A-F0-9-]+/,
       )[0];
+      await expect(page).toHaveURL(/#saved-orders$/);
       await page.reload();
       await expect(page.locator("#order-history li")).toHaveText(
         reference + " | $56.00 | Size M x 2",
       );
+      await expect(page.locator("#order-history li")).toBeInViewport();
       console.log(
         "Version " +
           version.toUpperCase() +
