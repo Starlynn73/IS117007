@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Build A/B | On the Go</title>
+    <link rel="stylesheet" href="styles.css?v=build-ab" />
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>Build A/B</h1>
+      <p>On the Go white tee storefront comparison.</p>
+      <ul>
+        <li><a href="index.html">Version A: Outfit first</a></li>
+        <li><a href="version-b.html">Version B: Tee first</a></li>
+        <li>
+          <a href="https://github.com/Starlynn73/IS117007">Repository</a> and
+          <a href="https://github.com/Starlynn73/IS117007#start-here"
+            >setup instructions</a
+          >
+        </li>
+      </ul>
+      <h2>What changed</h2>
+      <p>
+        A leads with outfit inspiration in the existing On the Go design. B
+        leads with the tee and uses a Swiss modernist-inspired grid, sans-serif
+        hierarchy, and repeated rules. Both share the same audience, product,
+        outfit content, and checkout code. Visual treatment and information
+        order both change, so a preference cannot be attributed to either alone.
+      </p>
+      <p>
+        <a href="styleguide.html">Version A style guide</a> �
+        <a href="version-b-guide.html"
+          >Version B style guide, source, and persuasion notes</a
+        >
+      </p>
+      <h2>Checks</h2>
+      <p>
+        Check both versions for a missing size, size M at quantity 2 ($56.00), a
+        quantity of 1 ($28.00), and rejection of an invalid quantity or email.
+        Place a demo order with Demo Student and student@example.test. Reload in
+        the same browser and match the order reference and total in Order
+        history.
+      </p>
+      <p>
+        GitHub Pages stores demo orders in the same browser. Use fictional
+        information. The order history retains the reference, sizes, quantities
+        and total.
+      </p>
+      <h2>Local browser results</h2>
+      <p>
+        In automated Chromium checks on both storefronts, no size left the bag
+        empty, size M at quantity 2 totaled $56.00, and quantity 1 totaled
+        $28.00. Entering 0 preserved the previous quantity and total. An invalid
+        email created no order.
+      </p>
+      <ul id="build-results">
+        <li>
+          A: <code>OTG-83F5C263-E018-4C10-A5DD-A507D459973D</code>, $56.00.
+        </li>
+        <li>
+          B: <code>OTG-09972FB8-0D3B-4870-8BE6-7557786003BA</code>, $56.00.
+        </li>
+      </ul>
+      <p>
+        Each reference and total matched Order history after reloading in the
+        browser used to place that synthetic order. GitHub Pages verification is
+        pending.
+      </p>
+      <h2>Version choice</h2>
+      <p>
+        The plan favors A because it helps students picture an outfit they can
+        recreate with pieces they already own. Final choice after comparing the
+        builds is pending.
+      </p>
+    </main>
+  </body>
+</html>
