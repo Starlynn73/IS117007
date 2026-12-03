@@ -59,7 +59,7 @@ test("keyboard: the skip link reaches main and the size controls work without a 
   await expect(page.locator("#bag-count")).toHaveText("1");
 });
 
-for (const route of ["/", "/styleguide.html", "/studio.html"]) {
+for (const route of ["/", "/version-b.html", "/studio.html"]) {
   test(`page integrity and automated accessibility: ${route}`, async ({
     page,
   }) => {

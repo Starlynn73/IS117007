@@ -14,7 +14,7 @@
   const checkout = document.querySelector("#checkout");
   const checkoutStatus = document.querySelector("#checkout-status");
   const placeOrder = document.querySelector("#place-order");
-  const name = document.querySelector("#demo-name");
+  const checkoutError = document.querySelector("#checkout-error");
   const email = document.querySelector("#demo-email");
   const historyList = document.querySelector("#order-history");
   const historyStatus = document.querySelector("#history-status");
@@ -96,8 +96,14 @@
       const items = order.items
         .map(([size, quantity]) => "Size " + size + " x " + quantity)
         .join(", ");
-      row.textContent =
-        order.reference + " | " + currency(order.totalCents) + " | " + items;
+      row.textContent = items + " � " + currency(order.totalCents);
+      if (order.reference) {
+        const details = document.createElement("details");
+        const summary = document.createElement("summary");
+        summary.textContent = "Order details";
+        details.append(summary, order.reference);
+        row.append(details);
+      }
       historyList.append(row);
     }
   };
@@ -157,25 +163,19 @@
     sizeInputs.find((input) => input.checked)?.focus();
   });
 
-  checkout.addEventListener("input", (event) => {
-    event.target.removeAttribute("aria-invalid");
+  email.addEventListener("input", () => {
+    email.removeAttribute("aria-invalid");
+    checkoutError.hidden = true;
   });
   checkout.addEventListener("submit", (event) => {
     event.preventDefault();
     if (!bag.size) return;
-    const invalid = !name.value.trim()
-      ? name
-      : !email.validity.valid ||
-          !email.value.toLowerCase().endsWith("@example.test")
-        ? email
-        : null;
-    if (invalid) {
-      invalid.setAttribute("aria-invalid", "true");
-      checkoutStatus.textContent =
-        invalid === name
-          ? "Enter a fictional name."
-          : "Enter a demo email such as student@example.test.";
-      invalid.focus();
+    if (!email.validity.valid) {
+      email.setAttribute("aria-invalid", "true");
+      checkoutError.textContent =
+        "Enter a valid email, such as student@example.test.";
+      checkoutError.hidden = false;
+      email.focus();
       return;
     }
 
@@ -190,20 +190,19 @@
       orders = [{ reference, totalCents, items }, ...readOrders()];
       localStorage.setItem(storageKey, JSON.stringify(orders));
     } catch {
-      checkoutStatus.textContent =
+      checkoutError.textContent =
         "The order could not be saved. Your demo bag is ready to retry.";
+      checkoutError.hidden = false;
       return;
     }
     renderHistory(orders);
     bag.clear();
     renderBag();
+    bagStatus.textContent = "Your demo bag is empty.";
     checkout.reset();
+    checkoutError.hidden = true;
     checkoutStatus.textContent =
-      "Demo order saved. Reference " +
-      reference +
-      ". Total " +
-      currency(totalCents) +
-      ".";
+      "Demo order placed. Total " + currency(totalCents) + ".";
     history.replaceState(null, "", "#saved-orders");
     checkoutStatus.tabIndex = -1;
     checkoutStatus.focus();

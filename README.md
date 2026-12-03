@@ -1,6 +1,6 @@
-# On the Go — IS117 Brand Studio
+# On the Go - IS117 Brand Studio
 
-**T-shirt Research:** [Open the research website](https://starlynn73.github.io/IS117007/research/) · [short project record](docs/tshirt-record.md) · [feedback issue #3](https://github.com/Starlynn73/IS117007/issues/3). Start with the concise Research summary, organized like the Campus Cotton completed example. Detailed competitor studies and twelve original screenshots remain supporting evidence. The storefront offers six outfit ideas with practical tips, substitutions and optional checklists.
+**T-shirt Research:** [Open the research website](https://starlynn73.github.io/IS117007/research/) � [short project record](docs/tshirt-record.md) � [feedback issue #3](https://github.com/Starlynn73/IS117007/issues/3). Start with the concise Research summary, organized like the Campus Cotton completed example. Detailed competitor studies and twelve original screenshots remain supporting evidence. The storefront offers six outfit ideas with practical tips, substitutions and optional checklists.
 
 **Current status:** BRAND-001 is kept. The On the Go storefront and live style guide were checked, reviewed and [merged into main in PR #2](https://github.com/Starlynn73/IS117007/pull/2). The [storefront](https://starlynn73.github.io/IS117007/) and [research notebook](https://starlynn73.github.io/IS117007/research/) were published and opened successfully on November 10, 2026. The final-store checkout and SQLite work remain pending.
 
@@ -12,7 +12,7 @@ The storefront now expresses On the Go: an approachable white-tee concept for co
 
 ## Start here
 
-1. Open [this template on GitHub](https://github.com/kaw393939/is117-brand-studio), select **Use this template → Create a new repository**, and create a **public** repository in your own account. Wait until the new repository shows its README before cloning. A template copy does not copy the instructor's issues.
+1. Open [this template on GitHub](https://github.com/kaw393939/is117-brand-studio), select **Use this template  Create a new repository**, and create a **public** repository in your own account. Wait until the new repository shows its README before cloning. A template copy does not copy the instructor's issues.
 2. In your terminal, replace both placeholders with your account and new repository name:
 
    ```sh
@@ -43,9 +43,9 @@ If a command fails, paste the real error into the same chat. If the port is in u
 
 ## Work one decision at a time
 
-The agent follows **Try → Decide → Build → Check → Keep**. It asks one small, meaningful question and waits for your answer. It should never invent your response or quietly choose your brand.
+The agent follows **Try  Decide  Build  Check  Keep**. It asks one small, meaningful question and waits for your answer. It should never invent your response or quietly choose your brand.
 
-You can adopt an AI suggestion. At the important choices, explain why it helps your visitor; “yes” alone does not show that connection. Ask for a hint if you are stuck.
+You can adopt an AI suggestion. At the important choices, explain why it helps your visitor; "yes" alone does not show that connection. Ask for a hint if you are stuck.
 
 1. **Try the baseline.** Agree on the first feature, `BRAND-001`: first branded storefront and live style guide. Then have the agent open its issue and feature branch in **your repository**, before saving decisions or previews.
 2. **Decide who and why.** Make two tiny audience/persona cards: a primary need to guide the page and one contrasting secondary need to check it. Then make an early brief: name, promise, one primary brand archetype, and three voice traits. These are hypotheses to revisit, not customer research. An archetype describes the brand's character, not a customer type.
@@ -54,14 +54,13 @@ You can adopt an AI suggestion. At the important choices, explain why it helps y
 5. **Check together.** The agent runs the prepared checks and reviews its work first, shows one actual check, and asks you to explain what it demonstrates. Then inspect the page in your own browser: describe the impression, try the keyboard, and look at a narrow/mobile view. Ask for help if something is unclear.
 6. **Keep a change you understand.** Save agreed decisions and actual evidence in [SPEC.md](SPEC.md). Review the coach's short LEARNING.md summary for accuracy before it is committed or pushed. Then commit the checked change on its branch and review its pull request with the agent. Revise anything that misses the intended meaning. You decide when to keep and merge it into `main`; tell the agent your decision. No outside class reviewer is required.
 
-You work at your own pace. There is no required class demonstration, quiz, separate reflection report, or extra bug-making task. The coach maintains the short learning record as you work. If you say “build it,” the agent can build the slice you have chosen; it still needs your reasons and browser observations before recording that evidence as complete.
+You work at your own pace. There is no required class demonstration, quiz, separate reflection report, or extra bug-making task. The coach maintains the short learning record as you work. If you say "build it," the agent can build the slice you have chosen; it still needs your reasons and browser observations before recording that evidence as complete.
 
 ## What is here
 
 | File                                   | Purpose                                                                                                    |
 | -------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | `public/index.html`                    | Working storefront; the first branding feature is still pending                                            |
-| `public/styleguide.html`               | Live identity board using the storefront's shared styles and assets                                        |
 | `public/studio.html`                   | Short studio overview, also [available online](https://kaw393939.github.io/is117-brand-studio/studio.html) |
 | [SPEC.md](SPEC.md)                     | The concise record of your chosen decisions and evidence                                                   |
 | [AGENTS.md](AGENTS.md)                 | Instructions for your AI coach                                                                             |
@@ -82,6 +81,6 @@ After `BRAND-001`, choose **one** next cycle with less guidance: perhaps a usefu
 
 ## Publish when you keep the site
 
-After you approve keeping the checked change and it is merged into `main`, you can publish it. Let the agent guide you through your repository's **Settings → Pages → Source → GitHub Actions**, then **Actions → Check and publish → Run workflow** on `main`. Open the deployment URL reported by that run. Later pushes to `main` publish automatically after checks pass. Until Pages is configured, the workflow checks the project and skips publishing successfully; first setup does not require deployment.
+After you approve keeping the checked change and it is merged into `main`, you can publish it. Let the agent guide you through your repository's **Settings  Pages  Source  GitHub Actions**, then **Actions  Check and publish  Run workflow** on `main`. Open the deployment URL reported by that run. Later pushes to `main` publish automatically after checks pass. Until Pages is configured, the workflow checks the project and skips publishing successfully; first setup does not require deployment.
 
 If Settings is missing or shows a 404, sign into the owning GitHub account in that browser. Terminal SSH authentication does not sign the browser in.
