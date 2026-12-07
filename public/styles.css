@@ -1601,6 +1601,54 @@ legend {
   inline-size: 4.5rem;
 }
 
+.fit-guide {
+  border-block: 1px solid var(--color-line);
+  font-size: var(--label-size);
+}
+
+.fit-guide summary {
+  padding-block: 0.65rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.fit-guide p {
+  max-width: 56ch;
+  margin: 0 0 0.65rem;
+}
+
+.fit-guide p:first-of-type {
+  margin-block-start: 0.65rem;
+}
+
+.store-help {
+  display: grid;
+  gap: 0.75rem;
+  border-block-start: 1px solid var(--color-ink);
+  padding-block: clamp(1.75rem, 4vw, 3rem);
+}
+
+.store-help h2 {
+  font-size: var(--feature-title);
+}
+
+.store-help-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem 2rem;
+  margin: 0;
+  font-size: var(--label-size);
+}
+
+.store-help-items dt {
+  font-weight: 600;
+}
+
+.store-help-items dd {
+  margin: 0.2rem 0 0;
+  overflow-wrap: anywhere;
+}
+
 /* Storefront typography and spacing shared by the editorial and campaign layouts. */
 .storefront {
   --font-mono: var(--font-body);

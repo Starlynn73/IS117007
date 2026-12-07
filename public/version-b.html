@@ -9,7 +9,7 @@
     />
     <title>On the Go - Your plans. Your way.</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="styles.css?v=storefront" />
+    <link rel="stylesheet" href="styles.css?v=store-help" />
     <link rel="stylesheet" href="version-b.css?v=storefront" />
     <script src="shop.js?v=bag-review" defer></script>
     <script src="outfits.js?v=style-002" defer></script>
@@ -546,6 +546,19 @@
                 Choose a size before adding the shirt to your demo bag.
               </p>
             </fieldset>
+            <details class="fit-guide">
+              <summary>Fit and size guide</summary>
+              <p>
+                Start with a tee you already like. Lay it flat and compare its
+                chest width and length with a size chart from the brand you are
+                shopping. For a closer fit, look for less room across the chest.
+                For a relaxed fit, look for more room.
+              </p>
+              <p>
+                For this demo, choose the label you usually wear or try any of
+                the four sizes. We have no verified measurements for this tee.
+              </p>
+            </details>
             <div class="product-quantity">
               <label for="product-quantity">Quantity</label>
               <input
@@ -598,7 +611,8 @@
         <div>
           <h2 id="bag-title">Your demo bag.</h2>
           <p class="bag-disclosure">
-            This is a simulation. No real order or payment is processed.
+            This is an academic demonstration. No real order, payment, or
+            delivery takes place.
           </p>
         </div>
         <div class="bag-details">
@@ -620,6 +634,9 @@
             <p id="bag-total">Demo total: $0.00</p>
             <p class="field-help">
               Tax and shipping are outside this simulation.
+            </p>
+            <p class="field-help">
+              <a href="#store-help">Contact, delivery and returns</a>
             </p>
           </div>
           <form id="checkout" class="product-form bag-checkout" novalidate>
@@ -653,6 +670,40 @@
             <ul id="order-history" class="bag-items"></ul>
           </section>
         </div>
+      </section>
+      <section
+        class="store-help wrap"
+        id="store-help"
+        aria-labelledby="store-help-title"
+      >
+        <h2 id="store-help-title">Store help</h2>
+        <p>
+          This academic demonstration uses fictional orders. No real purchases,
+          payments, or deliveries take place.
+        </p>
+        <dl class="store-help-items">
+          <div>
+            <dt>Contact</dt>
+            <dd>
+              Fictional support: help@onthego.example. This address does not
+              receive mail.
+            </dd>
+          </div>
+          <div>
+            <dt>Delivery</dt>
+            <dd>
+              No items are shipped. Checkout saves a demo order in this browser
+              without asking for a delivery address.
+            </dd>
+          </div>
+          <div>
+            <dt>Returns</dt>
+            <dd>
+              Demo orders cannot be returned, exchanged, or refunded. You can
+              change or remove items in your bag before checkout.
+            </dd>
+          </div>
+        </dl>
       </section>
     </main>
     <footer class="site-footer wrap">

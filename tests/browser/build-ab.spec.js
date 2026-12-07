@@ -20,10 +20,12 @@ for (const version of ["a", "b"]) {
         name: "Quantity",
         exact: true,
       });
-      await selection.fill("0");
-      await add.click();
-      await expect(page.locator("#quantity-error")).toBeVisible();
-      await expect(place).toBeDisabled();
+      for (const invalidQuantity of ["0", "1.5", "100"]) {
+        await selection.fill(invalidQuantity);
+        await add.click();
+        await expect(page.locator("#quantity-error")).toBeVisible();
+        await expect(place).toBeDisabled();
+      }
       await selection.fill("2");
       await add.click();
       const quantity = page.getByRole("spinbutton", {
@@ -259,4 +261,40 @@ for (const [version, route, otherRoute] of [
       },
     );
   }
+}
+
+for (const route of ["/", "/version-b.html"]) {
+  test(
+    "fit guidance and fictional store help are keyboard accessible at " + route,
+    async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(route);
+      const guide = page.locator(".fit-guide");
+      const summary = guide.locator("summary");
+      await expect(guide.getByText(/Lay it flat/)).toBeHidden();
+      await summary.focus();
+      await page.keyboard.press("Enter");
+      await expect(guide.getByText(/Lay it flat/)).toBeVisible();
+      await expect(guide.getByText(/no verified measurements/)).toBeVisible();
+      await page.keyboard.press("Enter");
+      await expect(guide.getByText(/Lay it flat/)).toBeHidden();
+
+      const helpLink = page.getByRole("link", {
+        name: "Contact, delivery and returns",
+      });
+      await helpLink.focus();
+      await page.keyboard.press("Enter");
+      await expect(page).toHaveURL(/#store-help$/);
+      const help = page.getByRole("region", { name: "Store help" });
+      await expect(help).toContainText("help@onthego.example");
+      await expect(help).toContainText("No items are shipped.");
+      await expect(help).toContainText(
+        "cannot be returned, exchanged, or refunded",
+      );
+      await expect(help).toContainText(
+        "No real purchases, payments, or deliveries",
+      );
+      await expect(page.locator("#bag-count")).toHaveText("0");
+    },
+  );
 }

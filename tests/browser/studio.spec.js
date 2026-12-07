@@ -50,6 +50,8 @@ test("keyboard: the skip link reaches main and the size controls work without a 
   await page.keyboard.press("ArrowRight");
   await expect(page.locator('input[name="size"][value="M"]')).toBeChecked();
   await page.keyboard.press("Tab");
+  await expect(page.locator(".fit-guide summary")).toBeFocused();
+  await page.keyboard.press("Tab");
   await expect(page.getByLabel("Quantity", { exact: true })).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(
