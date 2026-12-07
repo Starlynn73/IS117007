@@ -23,8 +23,8 @@ The primary audience is college students looking for outfit inspiration, particu
 
 - Six outfit ideas with practical styling tips.
 - Interactive outfit checklists.
-- T-shirt size and quantity selection.
-- Automatic price calculation and interactive shopping bag.
+- T-shirt size and quantity selection, with general fit guidance.
+- Automatic price calculation and a shopping bag that persists across both storefronts in the same browser.
 - Simulated checkout with email validation.
 - Order history with saved references and totals.
 - Responsive layouts for desktop and mobile devices.
@@ -37,9 +37,9 @@ Both website versions share the same brand identity, product information, outfit
 
 Uses elegant serif typography and a relaxed editorial layout. This is my preferred design because it elevates the appearance of a simple white T-shirt while maintaining an approachable brand identity.
 
-**Version B — Swiss Modernist**
+**Version B — Contemporary Fashion Campaign**
 
-Uses structured layouts, sans-serif typography, and a more defined visual hierarchy to present the same shopping experience.
+Leads with a wide outfit photograph and an offset green panel, using sans-serif typography and square controls.
 
 ## Technologies Used
 
@@ -68,9 +68,12 @@ Requires Node.js 22.16+ within the 22 LTS release, or Node.js 24+.
 
 ## Documentation and Testing
 
-The project follows four development stages: Research, Plan, Build, and Improve.
+The project follows four stages, with Improve recorded in Build.
 
-- [Project Record](docs/tshirt-record.md)
+- [Research](docs/research.md)
+- [Plan](docs/plan.md)
+- [Build and Improve](docs/build.md)
+- [Project Record Index](docs/tshirt-record.md)
 - [Project Specifications](SPEC.md)
 - [Learning Record](LEARNING.md)
 - [GitHub Issues](https://github.com/Starlynn73/IS117007/issues)
@@ -82,11 +85,11 @@ npm run setup:browser
 npm run check
 ```
 
-Testing covers storefront functionality, input validation, order persistence, and accessibility.
+Testing covers storefront functionality, input validation, bag and order persistence, and accessibility.
 
 ## Project Notice
 
-On the Go is an academic demonstration. No real purchases or payments are processed. Completed demo orders are stored locally in the browser, and email addresses are not retained in saved order records. Outfit imagery is AI-generated for styling inspiration.
+On the Go is an academic demonstration. No real purchases, payments, or deliveries take place. Both storefronts include fictional contact, delivery, and return information. Completed demo orders are stored locally in the browser, and email addresses are not retained in saved order records. Outfit imagery is AI-generated for styling inspiration.
 
 ## Acknowledgments
 
