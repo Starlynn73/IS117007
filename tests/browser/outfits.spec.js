@@ -56,7 +56,7 @@ test("outfit ideas are free to read; voluntary plans are independent of the demo
   await expect(page.locator("#streetwear-plan")).toBeHidden();
   await expect(page.locator("#casual-plan")).toBeHidden();
   await expect(casual).toHaveAttribute("aria-expanded", "false");
-  await expect(page.locator("#bag-count")).toHaveText("0");
+  await expect(page.locator("#bag-count")).toHaveText("1");
 });
 
 test("outfit shortcuts reach each look on a phone-sized screen", async ({
@@ -129,5 +129,5 @@ test("all six outfit plans announce the right name, stay independent and never c
   await expect(page.locator('.save-look[aria-expanded="false"]')).toHaveCount(
     6,
   );
-  await expect(page.locator("#bag-count")).toHaveText("0");
+  await expect(page.locator("#bag-count")).toHaveText("1");
 });

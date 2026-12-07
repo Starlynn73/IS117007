@@ -5,21 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="On the Go: a white tee, outfit inspiration and room to make it yours. A classroom storefront with a temporary demo bag."
+      content="On the Go: a white tee, outfit inspiration and room to make it yours."
     />
     <title>On the Go - Your plans. Your way.</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="styles.css?v=checkout-v3" />
-    <script src="shop.js?v=checkout-v3" defer></script>
+    <link rel="stylesheet" href="styles.css?v=storefront" />
+    <script src="shop.js?v=bag-review" defer></script>
     <script src="outfits.js?v=style-002" defer></script>
   </head>
-  <body>
+  <body class="storefront editorial-store">
     <a class="skip-link" href="#main">Skip to content</a>
-    <aside class="starter-notice" aria-label="Demo information">
-      <span>Classroom concept store � Demo checkout with fictional details</span
-      ><a href="research/index.html">Research notebook ?</a>
-    </aside>
-    <header class="site-header wrap">
+    <header class="site-header storefront-header wrap">
       <a
         class="brand-link"
         href="index.html"
@@ -33,18 +29,14 @@
       /></a>
       <nav class="main-nav" aria-label="Main navigation">
         <a class="nav-link" href="#outfits">Outfit ideas</a
-        ><a class="nav-link" href="#product-title">The white tee</a>
+        ><a class="nav-link" href="#product-title">The white tee</a
+        ><a class="nav-link" href="#saved-orders">Order history</a>
       </nav>
-      <a class="bag-link" href="#demo-bag" aria-label="View demo bag"
-        >Demo bag <span id="bag-count" class="bag-count">0</span></a
+      <a class="bag-link" href="#demo-bag"
+        >Bag <span id="bag-count" class="bag-count">0</span></a
       >
     </header>
     <main id="main">
-      <nav class="wrap build-nav" aria-label="Storefront versions">
-        <a href="index.html" aria-current="page">Version A</a>
-        <a href="version-b.html">Version B</a>
-        <a href="#saved-orders">Order history</a>
-      </nav>
       <section class="campaign-hero wrap" aria-labelledby="hero-title">
         <div class="campaign-copy">
           <p class="eyebrow">One white tee. Your own style.</p>
@@ -54,7 +46,7 @@
             your plans take you.
           </p>
           <a class="button button-primary" href="#outfits"
-            >Find your outfit <span aria-hidden="true">?</span></a
+            >Find your outfit <span aria-hidden="true">&rarr;</span></a
           >
         </div>
         <figure class="campaign-photo">
@@ -66,8 +58,7 @@
             fetchpriority="high"
           />
           <figcaption>
-            <span>01 / Streetwear</span
-            ><span>AI-generated styling concept</span>
+            <span>Streetwear</span><span>AI-generated styling concept</span>
           </figcaption>
         </figure>
       </section>
@@ -110,7 +101,7 @@
               loading="lazy"
             />
             <div class="outfit-card-copy">
-              <p class="eyebrow">01 / Plans with friends</p>
+              <p class="eyebrow">Plans with friends</p>
               <h3 id="streetwear-title">Streetwear, your way.</h3>
               <p>
                 Relaxed jeans and statement sneakers give the white tee a
@@ -133,7 +124,7 @@
                 aria-expanded="false"
                 aria-controls="streetwear-plan"
               >
-                Save streetwear for my plans <span aria-hidden="true">?</span>
+                Save streetwear for my plans
               </button>
               <div class="look-plan" id="streetwear-plan" hidden>
                 <h4>Your streetwear checklist</h4>
@@ -147,7 +138,7 @@
                   A starting point for the look you chose. Save is temporary and
                   clears on refresh.
                 </p>
-                <a href="#product-title">Try the white tee in the demo bag </a
+                <a href="#product-title">Try the white tee in the demo bag</a
                 ><button
                   class="text-button remove-look"
                   type="button"
@@ -172,7 +163,7 @@
               loading="lazy"
             />
             <div class="outfit-card-copy">
-              <p class="eyebrow">02 / From class to coffee</p>
+              <p class="eyebrow">From class to coffee</p>
               <h3 id="casual-title">Clean casual, easy.</h3>
               <p>
                 Pair the tee with relaxed trousers and simple sneakers. A belt,
@@ -195,7 +186,7 @@
                 aria-expanded="false"
                 aria-controls="casual-plan"
               >
-                Save clean casual for my plans <span aria-hidden="true">?</span>
+                Save clean casual for my plans
               </button>
               <div class="look-plan" id="casual-plan" hidden>
                 <h4>Your clean casual checklist</h4>
@@ -209,7 +200,7 @@
                   A starting point for the look you chose. Save is temporary and
                   clears on refresh.
                 </p>
-                <a href="#product-title">Try the white tee in the demo bag </a
+                <a href="#product-title">Try the white tee in the demo bag</a
                 ><button
                   class="text-button remove-look"
                   type="button"
@@ -234,7 +225,7 @@
               loading="lazy"
             />
             <div class="outfit-card-copy">
-              <p class="eyebrow">03 / A presentation or dinner</p>
+              <p class="eyebrow">A presentation or dinner</p>
               <h3 id="smart-casual-title">A little more put together.</h3>
               <p>
                 Let a white tee soften an open blazer and dark trousers. Simple
@@ -257,7 +248,7 @@
                 aria-expanded="false"
                 aria-controls="smart-casual-plan"
               >
-                Save smart casual for my plans <span aria-hidden="true">?</span>
+                Save smart casual for my plans
               </button>
               <div class="look-plan" id="smart-casual-plan" hidden>
                 <h4>Your smart casual checklist</h4>
@@ -271,7 +262,7 @@
                   A starting point for the look you chose. Save is temporary and
                   clears on refresh.
                 </p>
-                <a href="#product-title">Try the white tee in the demo bag </a
+                <a href="#product-title">Try the white tee in the demo bag</a
                 ><button
                   class="text-button remove-look"
                   type="button"
@@ -296,7 +287,7 @@
               loading="lazy"
             />
             <div class="outfit-card-copy">
-              <p class="eyebrow">04 / A laid-back campus day</p>
+              <p class="eyebrow">A laid-back campus day</p>
               <h3 id="sporty-title">Easy does it.</h3>
               <p>
                 A plain tee, loose track pants and everyday sneakers make an
@@ -321,7 +312,6 @@
                 aria-controls="sporty-plan"
               >
                 Save sporty casual for my plans
-                <span aria-hidden="true">?</span>
               </button>
               <div class="look-plan" id="sporty-plan" hidden>
                 <h4>Your sporty casual checklist</h4>
@@ -335,7 +325,7 @@
                   A starting point for the look you chose. Save is temporary and
                   clears on refresh.
                 </p>
-                <a href="#product-title">Try the white tee in the demo bag </a
+                <a href="#product-title">Try the white tee in the demo bag</a
                 ><button
                   class="text-button remove-look"
                   type="button"
@@ -360,7 +350,7 @@
               loading="lazy"
             />
             <div class="outfit-card-copy">
-              <p class="eyebrow">05 / A cooler day out</p>
+              <p class="eyebrow">A cooler day out</p>
               <h3 id="layered-title">One extra layer. New direction.</h3>
               <p>
                 Wear an olive overshirt open over the tee, then add straight
@@ -384,7 +374,7 @@
                 aria-expanded="false"
                 aria-controls="layered-plan"
               >
-                Save easy layers for my plans <span aria-hidden="true">?</span>
+                Save easy layers for my plans
               </button>
               <div class="look-plan" id="layered-plan" hidden>
                 <h4>Your easy layers checklist</h4>
@@ -398,7 +388,7 @@
                   A starting point for the look you chose. Save is temporary and
                   clears on refresh.
                 </p>
-                <a href="#product-title">Try the white tee in the demo bag </a
+                <a href="#product-title">Try the white tee in the demo bag</a
                 ><button
                   class="text-button remove-look"
                   type="button"
@@ -423,7 +413,7 @@
               loading="lazy"
             />
             <div class="outfit-card-copy">
-              <p class="eyebrow">06 / A walk or weekend catch-up</p>
+              <p class="eyebrow">A walk or weekend catch-up</p>
               <h3 id="weekend-title">Keep the weekend simple.</h3>
               <p>
                 Tuck the tee loosely into sand-colored shorts and keep the shoes
@@ -447,7 +437,6 @@
                 aria-controls="weekend-plan"
               >
                 Save relaxed weekend for my plans
-                <span aria-hidden="true">?</span>
               </button>
               <div class="look-plan" id="weekend-plan" hidden>
                 <h4>Your relaxed weekend checklist</h4>
@@ -461,7 +450,7 @@
                   A starting point for the look you chose. Save is temporary and
                   clears on refresh.
                 </p>
-                <a href="#product-title">Try the white tee in the demo bag </a
+                <a href="#product-title">Try the white tee in the demo bag</a
                 ><button
                   class="text-button remove-look"
                   type="button"
@@ -490,7 +479,7 @@
       </section>
       <section
         id="tee"
-        class="product-section wrap"
+        class="product-section shop-section wrap"
         aria-labelledby="product-title"
       >
         <div class="product-visual product-detail-photo">
@@ -515,7 +504,9 @@
             rather than a sizing guide.
           </p>
           <div class="price-row">
-            <p class="price"><span id="unit-price">$28</span> USD</p>
+            <p class="price">
+              <strong id="unit-price">$28</strong> <small>USD</small>
+            </p>
             <span class="micro-label">Fictional demo price</span>
           </div>
           <form id="product-form" class="product-form" novalidate>
@@ -555,6 +546,7 @@
               <input
                 id="product-quantity"
                 type="number"
+                autocomplete="off"
                 min="1"
                 max="99"
                 step="1"
@@ -570,12 +562,12 @@
               ></p>
             </div>
             <button class="button button-primary add-button" type="submit">
-              Add to demo bag <span aria-hidden="true">?</span>
+              Add to demo bag
             </button>
           </form>
           <p class="demo-disclaimer">
-            Classroom simulation. Use fictional details only. The bag resets on
-            refresh. Saved demo orders stay in this browser.
+            Classroom simulation. Use fictional details only. Your demo bag and
+            saved orders stay in this browser.
           </p>
           <dl class="product-facts">
             <div>
@@ -595,15 +587,18 @@
       </section>
       <section
         id="demo-bag"
-        class="bag-section wrap"
+        class="bag-section shop-section wrap"
         aria-labelledby="bag-title"
       >
         <div>
-          <p class="eyebrow">Try it out</p>
           <h2 id="bag-title">Your demo bag.</h2>
+          <p class="bag-disclosure">
+            This is a simulation. No real order or payment is processed.
+          </p>
         </div>
         <div class="bag-details">
           <div class="bag-summary">
+            <h3>Bag summary</h3>
             <p
               id="bag-status"
               class="bag-message"
@@ -656,7 +651,7 @@
       </section>
     </main>
     <footer class="site-footer wrap">
-      <p>On the Go / IS117 brand concept</p>
+      <p>On the Go</p>
       <p class="footer-tagline">Your plans. Your way.</p>
     </footer>
   </body>

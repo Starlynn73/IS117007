@@ -1,6 +1,6 @@
 # On the Go
 
-*A simple white tee. Endless ways to make it yours.*
+_A simple white tee. Endless ways to make it yours._
 
 On the Go is a clothing website designed to elevate a simple white T-shirt through practical and stylish outfit inspiration. The brand helps college students create confident, everyday looks using clothing and accessories they may already own.
 

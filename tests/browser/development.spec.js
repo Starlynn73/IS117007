@@ -41,6 +41,7 @@ test("development refreshes saved HTML, CSS, JavaScript and assets; plain previe
     await initialConnection;
     await plain.goto(`http://127.0.0.1:${preview.address().port}`);
     const originalTitle = await plain.title();
+    await expect(page).toHaveTitle(originalTitle + " (Local preview)");
     await page.locator('input[name="size"][value="M"]').check();
     await page
       .getByRole("button", { name: "Add to demo bag", exact: true })
@@ -50,8 +51,10 @@ test("development refreshes saved HTML, CSS, JavaScript and assets; plain previe
     await save("index.html", (html) =>
       html.replace("</title>", " — saved HTML</title>"),
     );
-    await expect(page).toHaveTitle(`${originalTitle} — saved HTML`);
-    await expect(page.locator("#bag-count")).toHaveText("0");
+    await expect(page).toHaveTitle(
+      originalTitle + " — saved HTML (Local preview)",
+    );
+    await expect(page.locator("#bag-count")).toHaveText("1");
 
     await save(
       "styles.css",

@@ -1,53 +1,145 @@
-.swiss-store {
-  font-family: Arial, Helvetica, sans-serif;
+.contemporary-store {
+  --font-display: var(--font-body);
+  --feature-weight: 700;
+  --shop-surface: var(--color-ink);
+  --shop-text: var(--color-paper);
+  --shop-muted: var(--color-paper);
+  --action-background: var(--color-ink);
+  --action-color: var(--color-paper);
+  --action-radius: 0;
+  --checkout-error-color: var(--color-paper);
 }
 
-.swiss-store :is(h1, h2, h3, .price, .eyebrow) {
-  color: var(--color-ink);
-  font-family: inherit;
+.contemporary-store :is(h1, h2, h3) {
   font-style: normal;
-  letter-spacing: -0.035em;
 }
 
-.swiss-store
-  :is(
-    .site-header,
-    .build-nav,
-    .product-section,
-    .bag-section,
-    .campaign-hero,
-    #outfits
-  ) {
-  border-block-start: 2px solid var(--color-ink);
+.contemporary-store h2 {
+  font-weight: 700;
+  letter-spacing: -0.045em;
 }
 
-.swiss-store .product-section {
+.contemporary-store .product-section {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+}
+
+.contemporary-store .product-detail-photo .shirt-image {
+  aspect-ratio: 1;
+}
+
+.contemporary-store .bag-checkout {
+  --action-background: var(--color-accent);
+  --action-color: var(--color-ink);
+}
+
+.contemporary-store .bag-checkout input::placeholder {
+  color: var(--color-muted);
+}
+
+.fashion-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: clamp(1rem, 2.5vw, 2rem) clamp(2.5rem, 4vw, 4rem);
+}
+
+.fashion-hero-photo {
+  display: flex;
+  grid-row: 1;
+  flex-direction: column-reverse;
+  width: 92%;
+  margin: 0;
+}
+
+.fashion-hero-photo > img {
+  width: 100%;
+  height: clamp(23rem, 37vw, 32rem);
+  object-fit: cover;
+  object-position: center 7%;
+  background: var(--color-soft);
+}
+
+.fashion-hero-photo figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  justify-content: space-between;
+  padding-block: 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+
+.fashion-hero-copy {
+  position: relative;
+  display: grid;
+  grid-row: 2;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: end;
   gap: clamp(1.25rem, 5vw, 5rem);
-  padding-block: 2rem;
+  width: 88%;
+  justify-self: end;
+  margin-block-start: -4rem;
+  padding: clamp(1.5rem, 3vw, 3rem);
+  background: var(--color-ink);
+  color: var(--color-paper);
 }
 
-.swiss-store :is(#hero-title, #product-title) {
-  font-size: clamp(2.75rem, 7vw, 6rem);
-  line-height: 0.96;
+.fashion-hero-copy h1 {
+  margin-top: 0.75rem;
+  font-size: clamp(3rem, 6.2vw, 6.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.065em;
 }
 
-.swiss-store :is(.product-visual, .shirt-image, .button, .size-option span) {
+.fashion-hero-copy .eyebrow {
+  font-size: 0.875rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.fashion-hero-promise {
+  max-width: 36ch;
+  text-wrap: pretty;
+}
+
+.fashion-hero-copy .button {
+  margin-top: 1.3rem;
   border-radius: 0;
+  box-shadow: none;
 }
 
-.swiss-store :is(.look-card, .product-facts > div) {
-  border-block-start: 1px solid var(--color-ink);
+.fashion-hero-copy .button:hover {
+  background: var(--color-paper);
+  color: var(--color-ink);
 }
 
-@media (width <= 700px) {
-  .swiss-store .product-section {
+.fashion-hero-copy .button:focus-visible {
+  outline-color: var(--color-paper);
+}
+
+@media (width <= 760px) {
+  .contemporary-store .product-section {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .swiss-store .product-information {
-    grid-row: 1;
+  .fashion-hero-photo {
+    width: 100%;
+  }
+
+  .fashion-hero-photo > img {
+    height: auto;
+    max-height: 34rem;
+    aspect-ratio: 5 / 6;
+  }
+
+  .fashion-hero-copy {
+    width: calc(100% - 1.25rem);
+    grid-template-columns: minmax(0, 1fr);
+    margin-block-start: -3.25rem;
+    padding: clamp(1rem, 5vw, 2rem);
+  }
+
+  .fashion-hero-copy h1 {
+    font-size: clamp(2.7rem, 10vw, 4.6rem);
   }
 }

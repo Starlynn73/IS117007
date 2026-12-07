@@ -180,22 +180,6 @@ p + p {
   transform: translateY(0);
 }
 
-.starter-notice {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1.5rem;
-  padding: 0.8rem 3rem;
-  background: var(--color-accent);
-  font-size: 0.73rem;
-  line-height: 1.5;
-}
-
-.starter-notice a {
-  flex-shrink: 0;
-  font-weight: 650;
-}
-
 .site-header {
   min-height: 106px;
   display: flex;
@@ -243,6 +227,27 @@ p + p {
   align-items: center;
   gap: 0.65rem;
   white-space: nowrap;
+}
+
+.storefront-header {
+  min-height: 88px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+}
+
+.storefront-header .brand-link {
+  justify-self: start;
+}
+
+.storefront-header .bag-link {
+  justify-self: end;
+  min-height: 44px;
+}
+
+.storefront-header .nav-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .bag-count {
@@ -339,12 +344,10 @@ p + p {
   font-weight: 600;
 }
 
-.price span {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
+.price small {
+  font-size: var(--label-size, 0.875rem);
   font-weight: 400;
   letter-spacing: 0;
-  margin-left: 0.25rem;
 }
 
 .price-row .micro-label {
@@ -402,6 +405,11 @@ legend {
   transition:
     background 150ms ease,
     border-color 150ms ease;
+}
+
+.storefront .size-option span {
+  font-size: var(--label-size);
+  border-color: var(--color-muted);
 }
 
 .size-option input:checked + span {
@@ -529,7 +537,7 @@ legend {
   gap: 1rem;
 }
 
-.bag-details > :is(.bag-summary, .bag-checkout, #saved-orders) {
+.bag-details > :where(.bag-summary, .bag-checkout, #saved-orders) {
   min-width: 0;
   border: 1px solid var(--color-line);
   padding: clamp(1rem, 3vw, 2rem);
@@ -994,10 +1002,6 @@ legend {
     width: calc(100% - 4rem);
   }
 
-  .starter-notice {
-    padding-inline: 2rem;
-  }
-
   .site-header {
     gap: 1.7rem;
   }
@@ -1047,26 +1051,18 @@ legend {
     width: calc(100% - 2.5rem);
   }
 
-  .starter-notice {
-    padding: 0.75rem 1.25rem;
-    font-size: 0.67rem;
-    gap: 1rem;
-  }
-
-  .starter-notice > span {
-    max-width: 480px;
-  }
-
-  .starter-notice a {
-    font-size: 0.65rem;
-  }
-
   .site-header {
     min-height: 108px;
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 0.5rem 1rem;
     padding-block: 1.2rem 1rem;
+  }
+
+  .storefront-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.35rem 0.75rem;
+    padding-block: 0.65rem 0.25rem;
   }
 
   .wordmark {
@@ -1079,6 +1075,12 @@ legend {
     margin: 0;
     justify-content: flex-start;
     gap: 1.5rem;
+  }
+
+  .storefront-header .main-nav {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0 0.75rem;
   }
 
   .nav-link,
@@ -1247,12 +1249,6 @@ legend {
 }
 
 @media (width <= 420px) {
-  .starter-notice {
-    align-items: start;
-    flex-direction: column;
-    gap: 0.35rem;
-  }
-
   .visual-label {
     inset: 1rem 1rem auto;
     font-size: 0.53rem;
@@ -1343,19 +1339,19 @@ legend {
 /* On the Go campaign and outfit components, shared with the live board. */
 .campaign-hero {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6.25rem);
   align-items: center;
-  padding-block: 2rem 4rem;
+  padding-block: clamp(2.5rem, 4vw, 4rem);
 }
 
 .campaign-copy h1 {
-  margin-block: 1.8rem;
-  font-size: clamp(4rem, 7vw, 7rem);
+  margin-block: 1.2rem 1.5rem;
+  font-size: clamp(4rem, 8vw, 7.75rem);
 }
 
 .campaign-promise {
-  max-width: 440px;
+  max-width: 32ch;
   font-size: 1.1rem;
 }
 
@@ -1364,25 +1360,16 @@ legend {
 }
 
 .campaign-photo {
-  position: relative;
+  width: min(100%, 24rem);
+  justify-self: center;
+  min-width: 0;
   margin: 0;
-  padding: 0 1.2rem 0.8rem;
-}
-
-.campaign-photo::before {
-  content: "";
-  position: absolute;
-  inset: 1rem 0 2.7rem;
-  border: 1px solid var(--color-ink);
-  transform: rotate(2deg);
-  pointer-events: none;
 }
 
 .campaign-photo > img {
-  position: relative;
   width: 100%;
-  height: 590px;
-  object-fit: contain;
+  height: auto;
+  object-fit: cover;
 }
 
 .campaign-photo figcaption {
@@ -1391,7 +1378,7 @@ legend {
   gap: 1rem;
   margin-top: 1rem;
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.65rem;
   text-transform: uppercase;
 }
 
@@ -1532,26 +1519,22 @@ legend {
 
 @media (width <= 760px) {
   .campaign-hero {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-    padding-block: 2rem 3rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    padding-block: 1.8rem 2.5rem;
   }
 
   .campaign-copy h1 {
-    font-size: clamp(3.8rem, 13vw, 6rem);
+    margin-block: 0.8rem 1rem;
+    font-size: clamp(3.25rem, 13vw, 5.75rem);
   }
 
   .campaign-promise {
     font-size: 1rem;
   }
 
-  .campaign-photo {
-    padding-inline: 0.8rem;
-  }
-
-  .campaign-photo > img {
-    height: auto;
-    max-height: 620px;
+  .campaign-copy .button {
+    margin-top: 1.25rem;
   }
 
   .outfit-heading {
@@ -1599,17 +1582,6 @@ legend {
   }
 }
 
-.build-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-block: 1rem;
-}
-
-.build-nav [aria-current="page"] {
-  font-weight: bold;
-}
-
 .bag-items input[type="number"] {
   inline-size: 4.5rem;
 }
@@ -1627,4 +1599,361 @@ legend {
 
 .product-quantity input[type="number"] {
   inline-size: 4.5rem;
+}
+
+/* Storefront typography and spacing shared by the editorial and campaign layouts. */
+.storefront {
+  --font-mono: var(--font-body);
+  --section-title: clamp(2.45rem, 4.5vw, 4.25rem);
+  --feature-title: clamp(1.5rem, 2.4vw, 2.1rem);
+  --text-size: 1rem;
+  --label-size: 0.875rem;
+  --section-space: clamp(2.75rem, 6vw, 5.5rem);
+  --section-gap: clamp(1.75rem, 4vw, 4rem);
+  --shop-surface: var(--color-soft);
+  --shop-text: var(--color-ink);
+  --shop-muted: var(--color-muted);
+  --action-background: var(--color-accent);
+  --action-color: var(--color-ink);
+  --action-radius: 2rem;
+}
+
+.storefront :is(.outfit-section, .shop-section) {
+  padding-block: var(--section-space);
+}
+
+.storefront :is(#outfits-title, #product-title, #bag-title) {
+  margin: 0;
+  font-size: var(--section-title);
+  line-height: 1.04;
+}
+
+.storefront :is(.outfit-card h3, .bag-details h3) {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--feature-title);
+  font-weight: var(--feature-weight, 400);
+  font-style: normal;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+}
+
+.storefront :is(.outfit-section, .shop-section) :is(.eyebrow, .micro-label) {
+  color: var(--color-muted);
+  font-size: var(--label-size);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.storefront :is(.outfit-section, .shop-section) :is(.button, .text-button) {
+  font-size: var(--label-size);
+  font-weight: 600;
+}
+
+.storefront :is(.outfit-section, .shop-section) .button {
+  min-height: 3rem;
+  padding: 0.7rem 1rem;
+  border-radius: var(--action-radius);
+}
+
+.storefront .shop-section .button-primary {
+  justify-content: center;
+  margin: 0;
+  background: var(--action-background);
+  color: var(--action-color);
+  box-shadow: none;
+}
+
+.storefront .shop-section .button-primary:disabled {
+  border-color: transparent;
+  background: var(--color-line);
+  color: var(--color-ink);
+  cursor: default;
+}
+
+.storefront .shop-section .button-primary:hover:not(:disabled) {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.storefront .outfit-heading {
+  align-items: center;
+  gap: var(--section-gap);
+}
+
+.storefront .outfit-heading h2 {
+  margin-top: 0.5rem;
+}
+
+.storefront :is(.outfit-heading > p, .outfit-card-copy > p:not(.eyebrow)) {
+  font-size: var(--text-size);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.storefront .outfit-jumps {
+  gap: 0.25rem 1.5rem;
+  padding-block: 0.4rem;
+}
+
+.storefront .outfit-jumps a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.storefront .outfit-grid {
+  gap: var(--section-gap) clamp(1.25rem, 2.7vw, 2.75rem);
+}
+
+.storefront .outfit-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.storefront .outfit-card-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding-block: 1.1rem 1.4rem;
+  border-block-end: 1px solid var(--color-line);
+}
+
+.storefront .outfit-card-copy > p {
+  margin: 0;
+}
+
+.storefront .outfit-tip {
+  width: 100%;
+  padding: 0.75rem 0 0;
+}
+
+.storefront .save-look {
+  justify-content: center;
+  margin: auto 0 0;
+  text-align: center;
+}
+
+.storefront .look-plan {
+  width: 100%;
+  margin: 0;
+  background: var(--color-soft);
+}
+
+.storefront .concept-note {
+  margin-top: 1.5rem;
+  font-size: var(--label-size);
+}
+
+.storefront .shop-section {
+  border-block-start: 1px solid var(--color-ink);
+}
+
+.storefront .product-section {
+  gap: var(--section-gap);
+}
+
+.storefront .product-visual {
+  max-width: none;
+  margin: 0;
+}
+
+.storefront .product-detail-photo .shirt-image {
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-position: center 29%;
+}
+
+.storefront .image-caption {
+  padding: 0.85rem 1rem;
+  font-size: var(--label-size);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.storefront .product-information {
+  display: grid;
+  gap: 0.85rem;
+  max-width: none;
+  padding: 0;
+}
+
+.storefront .product-intro,
+.storefront .product-description {
+  margin: 0;
+  font-size: var(--text-size);
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+.storefront .price-row {
+  flex-wrap: wrap;
+  margin: 0.25rem 0 0;
+  padding-block: 0.65rem;
+}
+
+.storefront .price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-size: var(--feature-title);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+}
+
+.storefront .product-form {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.storefront :is(.shop-section label, .shop-section legend) {
+  font-size: var(--label-size);
+  font-weight: 600;
+}
+
+.storefront .size-options {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 24rem;
+  margin-top: 0.65rem;
+}
+
+.storefront .shop-section :is(input[type="number"], #demo-email) {
+  min-height: 2.9rem;
+  max-width: 100%;
+  border: 1px solid var(--color-muted);
+  border-radius: 0.25rem;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  padding: 0.55rem 0.75rem;
+}
+
+.storefront :is(.field-help, .field-error, .demo-disclaimer) {
+  font-size: var(--label-size);
+  line-height: 1.5;
+}
+
+.storefront :is(.demo-disclaimer, .product-facts) {
+  margin: 0;
+}
+
+.storefront .product-facts div {
+  font-size: var(--label-size);
+}
+
+.storefront .bag-section {
+  gap: 1.45rem;
+}
+
+.storefront .bag-disclosure {
+  margin-top: 0.55rem;
+  color: var(--color-muted);
+}
+
+.storefront .bag-details {
+  gap: 0 var(--section-gap);
+}
+
+.storefront .bag-details > :is(.bag-summary, .bag-checkout, #saved-orders) {
+  border: 0;
+}
+
+.storefront .bag-details > .bag-summary {
+  background: transparent;
+  padding: clamp(1rem, 2vw, 1.75rem) 0 0;
+}
+
+.storefront .bag-details > .bag-checkout {
+  gap: 0.8rem;
+  background: var(--shop-surface);
+  color: var(--shop-text);
+  padding: clamp(1.25rem, 3.5vw, 2.75rem);
+}
+
+.storefront .bag-checkout h3 {
+  color: var(--shop-text);
+}
+
+.storefront .bag-checkout :is(.field-help, .field-error) {
+  margin: 0;
+  color: var(--shop-muted);
+}
+
+.storefront .bag-checkout .field-error {
+  color: var(--checkout-error-color, var(--color-danger));
+  font-weight: 600;
+}
+
+.storefront .bag-checkout :focus-visible {
+  outline-color: var(--shop-text);
+}
+
+.storefront :is(.bag-message, #history-status, #checkout-status) {
+  margin-top: 0.75rem;
+}
+
+.storefront .bag-items li {
+  font-size: var(--text-size);
+  font-variant-numeric: tabular-nums;
+}
+
+.storefront .bag-items label {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-inline-end: 0.75rem;
+}
+
+.storefront #bag-total {
+  margin-top: 0.75rem;
+  font-size: var(--feature-title);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+}
+
+.storefront .bag-details > #saved-orders {
+  margin-top: var(--section-gap);
+  border-block-start: 1px solid var(--color-line);
+  padding: 1.25rem 0 0;
+}
+
+.storefront #order-history details {
+  padding-block: 0.35rem;
+}
+
+.storefront #order-history summary {
+  width: fit-content;
+  padding-block: 0.35rem;
+  cursor: pointer;
+  font-size: var(--label-size);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.storefront .site-footer {
+  font-size: var(--label-size);
+}
+
+@media (width <= 760px) {
+  .storefront .outfit-heading,
+  .storefront .bag-details {
+    gap: 1rem;
+  }
+
+  .storefront .product-detail-photo .shirt-image {
+    max-height: 28rem;
+  }
+
+  .storefront .bag-details > .bag-summary {
+    padding-block-start: 0;
+  }
+
+  .storefront .bag-details > #saved-orders {
+    margin-top: 0.75rem;
+  }
 }

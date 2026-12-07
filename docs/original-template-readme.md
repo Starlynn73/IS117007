@@ -58,10 +58,10 @@ You work at your own pace. There is no required class demonstration, quiz, separ
 
 ## What is here
 
-| File                                   | Purpose                                                                                                    |
-| -------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `public/index.html`                    | Working storefront; the first branding feature is still pending                                            |
-| `public/studio.html`                   | Short studio overview, also [available online](https://kaw393939.github.io/is117-brand-studio/studio.html) |
+| File                                      | Purpose                                                                                                    |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `public/index.html`                       | Working storefront; the first branding feature is still pending                                            |
+| `public/studio.html`                      | Short studio overview, also [available online](https://kaw393939.github.io/is117-brand-studio/studio.html) |
 | [SPEC.md](../SPEC.md)                     | The concise record of your chosen decisions and evidence                                                   |
 | [AGENTS.md](../AGENTS.md)                 | Instructions for your AI coach                                                                             |
 | [LEARNING.md](../LEARNING.md)             | Brief AI-drafted conversation evidence for you to review; no full transcript or automatic grade            |
