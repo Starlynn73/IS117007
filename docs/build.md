@@ -67,9 +67,9 @@ Derline reviewed the two storefronts, requested the changes below, and later app
 
 ### Demo Day readiness
 
-Both versions now include the fit guide and Store help. Open the guide by keyboard next to the size controls. In the bag, follow **Contact, delivery and returns** to the fictional contact and policies. The guidance explains how to use a familiar tee to think about fit and leaves garment measurements unverified. [Store requirements](https://keithwilliams.org/is117-demo-days/projects/white-tshirt.html#what-the-finished-store-needs) · [Release workflow](https://github.com/Starlynn73/IS117007/actions/workflows/check-and-publish.yml)
+Both versions now include the fit guide and Store help. Open the guide by keyboard next to the size controls. In the bag, follow **Contact, delivery and returns** to the fictional contact and policies. The guidance explains how to use a familiar tee to think about fit and leaves garment measurements unverified. [Release workflow](https://github.com/Starlynn73/IS117007/actions/workflows/check-and-publish.yml)
 
 ### Remaining assignment evidence
 
-- **Peer Improve walkthrough and retest pending.** Ask a classmate to use Version A to pick an outfit they can recreate and place a demo order. Watch without coaching, record a specific observation in a GitHub issue, link a meaningful change based on their feedback, and have the same peer retry the task. Owner review and AI-operated checks are recorded above. [Section 007 guide](https://keithwilliams.org/is117-demo-days/course/section-007.html) · [Course feedback guidance](https://keithwilliams.org/is117-demo-days/process/collaboration.html)
-- **Submission and presentation status unverified.** Confirm the Canvas links, portfolio listing, and Demo Day checkout demonstration for Section 007. [Four-stage rubric and hand-in](https://keithwilliams.org/is117-demo-days/course/milestones.html)
+- **Peer Improve walkthrough and retest pending.** Ask a classmate to use Version A to pick an outfit they can recreate and place a demo order. Watch without coaching, record a specific observation in a GitHub issue, link a meaningful change based on their feedback, and have the same peer retry the task. Owner review and AI-operated checks are recorded above.
+- **Submission and presentation status unverified.** Confirm the Canvas links, portfolio listing, and Demo Day checkout demonstration for Section 007.
