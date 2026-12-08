@@ -65,6 +65,14 @@ for (const version of ["a", "b"]) {
       const confirmation = page.locator("#checkout-status");
       await expect(confirmation).toContainText("Total $56.00");
       await expect(confirmation).not.toContainText("OTG-");
+      await expect(confirmation).toHaveCSS("border-left-width", "4px");
+      await expect(
+        page.locator("#saved-orders .history-intro"),
+      ).toBeVisible();
+      await expect(page.locator("#saved-orders")).toHaveCSS(
+        "border-top-width",
+        "2px",
+      );
       await expect(page).toHaveURL(/#saved-orders$/);
       const savedOrder = page.locator("#order-history li");
       await expect(confirmation).toBeFocused();

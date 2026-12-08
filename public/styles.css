@@ -1964,10 +1964,62 @@ legend {
   letter-spacing: -0.025em;
 }
 
+/* Peer feedback: make order completion and saved orders easier to notice. */
+.storefront #checkout-status:empty {
+  display: none;
+}
+
+.storefront #checkout-status:not(:empty) {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  border: 1px solid var(--color-line);
+  border-inline-start: 4px solid var(--color-ink);
+  padding: 1rem 1.15rem;
+  background: var(--color-soft);
+  color: var(--color-ink);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.storefront #checkout-status:not(:empty)::before {
+  content: "✓";
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
 .storefront .bag-details > #saved-orders {
   margin-top: var(--section-gap);
-  border-block-start: 1px solid var(--color-line);
-  padding: 1.25rem 0 0;
+  border: 2px solid var(--color-ink);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--color-paper);
+}
+
+.storefront #saved-orders h3 {
+  margin: 0;
+  font-size: var(--feature-title);
+  font-weight: 700;
+}
+
+.storefront #saved-orders .history-intro {
+  margin: 0.4rem 0 1rem;
+  color: var(--color-muted);
+  font-size: var(--label-size);
+}
+
+.storefront #order-history li {
+  padding-block: 0.85rem;
+  font-weight: 600;
 }
 
 .storefront #order-history details {

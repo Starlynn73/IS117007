@@ -73,3 +73,12 @@ Both versions now include the fit guide and Store help. Open the guide by keyboa
 
 - **Peer Improve walkthrough and retest pending.** Ask a classmate to use Version A to pick an outfit they can recreate and place a demo order. Watch without coaching, record a specific observation in a GitHub issue, link a meaningful change based on their feedback, and have the same peer retry the task. Owner review and AI-operated checks are recorded above.
 - **Submission and presentation status unverified.** Confirm the Canvas links, portfolio listing, and Demo Day checkout demonstration for Section 007.
+
+
+### December 7 — Peer feedback improvement (Issue #14)
+
+[Peer feedback](https://github.com/Starlynn73/IS117007/issues/14) from @rachr23 praised the $28 white tee concept, outfit inspiration, and straightforward demo checkout. Rachell prefers Version A because outfit inspiration appears before shopping. Her suggestion was to make the checkout confirmation and Order History more noticeable. The comment described the expected $56 for two medium tees, but it did not independently document an order/reload test.
+
+**Decision and implementation:** Retain Version A as the preferred design and preserve both layouts, colors, prices, purchasing controls, browser storage, and checkout functionality. In both A and B, style the existing checkout success message as a high-contrast confirmation panel with a visual checkmark and the computed total. Give Order History a stronger border, heading hierarchy, spacing and a short note that demo orders survive refresh. Existing order references remain inside the optional Order details disclosure; they are not displayed in the success message. No real payments or customer information are collected.
+
+**Verification plan:** Automated browser regression tests check that size M × 2 totals $56, the success confirmation is visible, the history panel is emphasized, and the completed order persists after reload in both versions. Record the actual CI and deployment outcome separately before claiming success, and keep Issue #14 open for Rachell's retest.
