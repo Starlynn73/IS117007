@@ -66,9 +66,7 @@ for (const version of ["a", "b"]) {
       await expect(confirmation).toContainText("Total $56.00");
       await expect(confirmation).not.toContainText("OTG-");
       await expect(confirmation).toHaveCSS("border-left-width", "4px");
-      await expect(
-        page.locator("#saved-orders .history-intro"),
-      ).toBeVisible();
+      await expect(page.locator("#saved-orders .history-intro")).toBeVisible();
       await expect(page.locator("#saved-orders")).toHaveCSS(
         "border-top-width",
         "2px",

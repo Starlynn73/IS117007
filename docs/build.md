@@ -74,7 +74,6 @@ Both versions now include the fit guide and Store help. Open the guide by keyboa
 - **Peer Improve walkthrough and retest pending.** Ask a classmate to use Version A to pick an outfit they can recreate and place a demo order. Watch without coaching, record a specific observation in a GitHub issue, link a meaningful change based on their feedback, and have the same peer retry the task. Owner review and AI-operated checks are recorded above.
 - **Submission and presentation status unverified.** Confirm the Canvas links, portfolio listing, and Demo Day checkout demonstration for Section 007.
 
-
 ### December 7 — Peer feedback improvement (Issue #14)
 
 [Peer feedback](https://github.com/Starlynn73/IS117007/issues/14) from @rachr23 praised the $28 white tee concept, outfit inspiration, and straightforward demo checkout. Rachell prefers Version A because outfit inspiration appears before shopping. Her suggestion was to make the checkout confirmation and Order History more noticeable. The comment described the expected $56 for two medium tees, but it did not independently document an order/reload test.
